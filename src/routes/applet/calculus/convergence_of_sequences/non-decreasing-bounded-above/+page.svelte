@@ -82,18 +82,41 @@
 
   const baseSize = 0.12;
 
-  function SnapToGrid(position: Vector2): Vector2 {
-    const snappedY = Math.min(Math.max(0, position.y), 1.999);
+  const initE = 1.2;
+  const initN = Math.max(Math.ceil(initE / (2 - initE)), 1);
+
+  function SnapToGridE(position: Vector2): Vector2 {
+    const snappedY = Math.min(position.y, 1.999);
     const snappedX = 0;
 
     return new Vector2(snappedX, snappedY);
   }
+
+  function SnapToGridN(position: Vector2): Vector2 {
+    const E = draggables[0].position.y;
+    const N = Math.max(Math.ceil(E / (2 - E)), 1);
+    const snappedX = Math.max(N, position.x);
+    const snappedY = 0;
+
+    return new Vector2(snappedX, snappedY);
+  }
+
   const draggables = [
     new Draggable(
       new Vector2(0, 1.2),
       PrimeColor.darkGreen,
       undefined,
-      SnapToGrid,
+      SnapToGridE,
+      undefined,
+      undefined,
+      1.5 * baseSize,
+      'square'
+    ),
+    new Draggable(
+      new Vector2(initN, 0),
+      PrimeColor.pink,
+      undefined,
+      SnapToGridN,
       undefined,
       undefined,
       1.5 * baseSize,
@@ -101,7 +124,15 @@
     )
   ];
 
-  const N = $derived(Math.ceil(draggables[0].position.y / (2 - draggables[0].position.y)));
+  const N = $derived(
+    Math.max(Math.ceil(draggables[0].position.y / (2 - draggables[0].position.y)), 1)
+  );
+
+  $effect(() => {
+    if (draggables[1].position.x < N) {
+      draggables[1].position = new Vector2(N, 0);
+    }
+  });
 
   const appletObjects: AppletObject[] = [
     new FunctionFragment('2', PrimeColor.blue, {
@@ -147,7 +178,7 @@
     width={baseSize}
   />
   <InfiniteLine2D
-    origin={new Vector2(N, 0)}
+    origin={draggables[1].position}
     direction={new Vector2(0, 1)}
     color={PrimeColor.pink}
     width={baseSize}
