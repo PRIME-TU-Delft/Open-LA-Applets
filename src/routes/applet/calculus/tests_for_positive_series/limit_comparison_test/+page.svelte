@@ -79,19 +79,19 @@
         new Point(new Vector2(i, func1(i)), PrimeColor.orange, {
           shape: 'square',
           radius: 0.14,
-          legendText: '\\sum_{n=1}^{\\infty}\\dfrac{1}{2^n-1}'
+          legendText: 'a_n=\\dfrac{1}{2^n-1}'
         })
       );
       appletObjects.push(
         new Point(new Vector2(i, func2(i)), PrimeColor.blue, {
           shape: 'circle',
           radius: 0.12,
-          legendText: '\\sum_{n=1}^{\\infty}\\dfrac{1}{2^n}'
+          legendText: 'b_n=\\dfrac{1}{2^n}'
         })
       );
     } else {
       appletObjects.push(
-        new Point(new Vector2(i, func1(i)), PrimeColor.orange, { shape: 'square', radius: 0.14 })
+        new Point(new Vector2(i, func1(i)), PrimeColor.orange, { shape: 'square', radius: 0.15 })
       );
       appletObjects.push(
         new Point(new Vector2(i, func2(i)), PrimeColor.blue, { shape: 'circle', radius: 0.12 })
