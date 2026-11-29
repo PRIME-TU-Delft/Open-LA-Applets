@@ -31,7 +31,7 @@
 
   // (remove if unnecessary)
   initialViewBox = new ViewBox(
-    new Vector2(-0.5, -2.5), // bottom-left
+    new Vector2(-0.5, -4.1), // bottom-left
     new Vector2(8.5, 8.5), // top-right
     0 // margin
   );
@@ -133,6 +133,26 @@
         new Text(i.toFixed(0), new Vector2(i, -0.25), PrimeColor.black, { alignX: 'center' })
       );
     }
+    appletObjects.push(
+      new Polygon(
+        [
+          new Vector2(1.5, -1),
+          new Vector2(6.5, -1),
+          new Vector2(6.5, -2.55),
+          new Vector2(1.5, -2.55)
+        ],
+        PrimeColor.orange,
+        { fillColor: PrimeColor.white, fillStyle: 'full' }
+      )
+    );
+    appletObjects.push(
+      new Text(
+        '\\sum_{n=2}^{\\infty}a_n\\leq\\int_{1}^{\\infty}f(x)\\,dx',
+        new Vector2(4, -3.55 / 2),
+        PrimeColor.black,
+        { alignX: 'center', alignY: 'center' }
+      )
+    );
     return appletObjects;
   });
 
@@ -186,6 +206,26 @@
         new Text(i.toFixed(0), new Vector2(i, -0.25), PrimeColor.black, { alignX: 'center' })
       );
     }
+    appletObjects.push(
+      new Polygon(
+        [
+          new Vector2(1.5, -1),
+          new Vector2(6.5, -1),
+          new Vector2(6.5, -2.55),
+          new Vector2(1.5, -2.55)
+        ],
+        PrimeColor.orange,
+        { fillColor: PrimeColor.white, fillStyle: 'full' }
+      )
+    );
+    appletObjects.push(
+      new Text(
+        '\\int_{1}^{\\infty}f(x)\\,dx\\leq\\sum_{n=1}^{\\infty}a_n',
+        new Vector2(4, -3.55 / 2),
+        PrimeColor.black,
+        { alignX: 'center', alignY: 'center' }
+      )
+    );
     return appletObjects;
   });
 </script>
