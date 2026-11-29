@@ -1,0 +1,196 @@
+<script lang="ts">
+  // For ease of creating the template applets
+  import {
+    AppletObject,
+    Polygon,
+    Text,
+    FunctionFragment
+  } from '$lib/template/TemplateAppletObjects';
+  import TemplateComponent from '$lib/template/TemplateComponent.svelte';
+  import { PrimeColor } from '$lib/utils/PrimeColors';
+  import { Vector2 } from 'three';
+  import { ViewBox } from '$lib/d3/ViewBox';
+  import type { AxisProps } from '$lib/d3/Axis.svelte';
+  import { getLegend } from '$lib/template/ObjectFormulas';
+  import CanvasGrid from '$lib/common/CanvasGrid.svelte';
+  import GridCanvas2D from '$lib/common/GridCanvas2D.svelte';
+
+  let initialViewBox: ViewBox | undefined;
+  let axis: AxisProps | undefined;
+
+  // ########################
+  // TUTORIAL / DOCUMENTATION
+  // ########################
+  // https://docs.openla.ewi.tudelft.nl/?path=/docs/tutorials-tutorial-template--docs
+  // on this page you can find documentation for the template objects and a tutorial on using them
+
+  // ###############
+  // CAMERA SETTINGS
+  // ###############
+  // choose one or none of the options below - if both are specified, view box will be used
+
+  // (remove if unnecessary)
+  initialViewBox = new ViewBox(
+    new Vector2(-1.5, -2.5), // bottom-left
+    new Vector2(8.5, 8.5), // top-right
+    0 // margin
+  );
+
+  // ####
+  // AXIS
+  // ####
+  // here are the default settings for axis, you can change them
+
+  // (remove if unnecessary)
+  axis = {
+    showOrigin: true,
+    showAxisNumbersX: true,
+    showAxisNumbersY: true,
+    logarithmicX: false,
+    logarithmicY: false,
+    skipX: 0,
+    skipY: 0,
+    showAxisX: true,
+    showAxisY: true,
+    showGridLinesX: true,
+    showGridLinesY: true
+  };
+
+  // ##############
+  // APPLET OBJECTS
+  // ##############
+  const N = 29;
+
+  const func = (x: number) => 5 * Math.exp(-0.5 * x ** 0.9);
+
+  // Make the squares and rectangles
+  const { Rectangles, Centers } = $derived.by(() => {
+    const Rectangles: Vector2[][] = [];
+    const Centers: Vector2[] = [];
+    for (let n = 1; n <= N; n++) {
+      const newPoly: Vector2[] = [
+        new Vector2(n, 0),
+        new Vector2(n + 1, 0),
+        new Vector2(n + 1, func(n)),
+        new Vector2(n, func(n))
+      ];
+      Rectangles.push(newPoly);
+      Centers.push(new Vector2(n + 0.5, func(n)));
+    }
+
+    return { Rectangles, Centers };
+  });
+
+  const appletObjects: AppletObject[] = $derived.by(() => {
+    const appletObjects: AppletObject[] = [];
+    Rectangles.forEach((poly, ip) => {
+      const newPoly: Vector2[] = [];
+      poly.forEach((point) => {
+        newPoly.push(point.clone().add(new Vector2(-1, 0)));
+      });
+      if (ip == 1) {
+        appletObjects.push(
+          new Polygon(newPoly, PrimeColor.blue, {
+            fillStyle: 'full',
+            fillColor: PrimeColor.blue + PrimeColor.opacity(0.15),
+            width: 1
+          })
+        );
+      } else {
+        appletObjects.push(
+          new Polygon(newPoly, PrimeColor.blue, {
+            fillStyle: 'full',
+            fillColor: PrimeColor.blue + PrimeColor.opacity(0.15),
+            width: 1
+          })
+        );
+      }
+    });
+    appletObjects.push(
+      new FunctionFragment(func, PrimeColor.darkGreen, {
+        width: 0.04,
+        domain: { xMin: 0 },
+        stepSize: 0.01,
+        integral: {
+          xLeft: 1,
+          xRight: N + 1,
+          isDashed: true
+        }
+      })
+    );
+    Centers.forEach((point, pi) => {
+      appletObjects.push(
+        new Text(
+          'a_{' + (pi + 1) + '}',
+          point.clone().add(new Vector2(-1, -0.25)),
+          PrimeColor.black,
+          { alignX: 'center', alignY: 'top' }
+        )
+      );
+    });
+    return appletObjects;
+  });
+
+  const appletObjects2: AppletObject[] = $derived.by(() => {
+    const appletObjects: AppletObject[] = [];
+    Rectangles.forEach((poly, ip) => {
+      if (ip == 0) {
+        appletObjects.push(
+          new Polygon(poly, PrimeColor.blue, {
+            fillStyle: 'full',
+            fillColor: PrimeColor.blue + PrimeColor.opacity(0.15),
+            width: 1,
+            legendText: '\\sum_{n=1}^{\\infty}a_{n}'
+          })
+        );
+      } else {
+        appletObjects.push(
+          new Polygon(poly, PrimeColor.blue, {
+            fillStyle: 'full',
+            fillColor: PrimeColor.blue + PrimeColor.opacity(0.15),
+            width: 1
+          })
+        );
+      }
+    });
+    appletObjects.push(
+      new FunctionFragment(func, PrimeColor.darkGreen, {
+        width: 0.04,
+        domain: { xMin: 0 },
+        stepSize: 0.01,
+        integral: {
+          xLeft: 1,
+          xRight: N + 1,
+          isDashed: true,
+          legendText: '\\int_{1}^{\\infty}f(x)\\,dx'
+        }
+      })
+    );
+    Centers.forEach((point, pi) => {
+      appletObjects.push(
+        new Text(
+          'a_{' + (pi + 1) + '}',
+          point.clone().add(new Vector2(0, 0.25)),
+          PrimeColor.black,
+          { alignX: 'center', alignY: 'bottom' }
+        )
+      );
+    });
+    return appletObjects;
+  });
+</script>
+
+<CanvasGrid
+  columns={2}
+  rows={1}
+  legendItems={getLegend(appletObjects2)}
+  legendFormulaPosition="top-right"
+>
+  <GridCanvas2D {initialViewBox} {axis}>
+    <TemplateComponent objects={appletObjects} />
+  </GridCanvas2D>
+
+  <GridCanvas2D {initialViewBox} {axis}>
+    <TemplateComponent objects={appletObjects2} />
+  </GridCanvas2D>
+</CanvasGrid>
