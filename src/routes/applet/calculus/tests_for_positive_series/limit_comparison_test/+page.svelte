@@ -113,6 +113,13 @@
   }
 </script>
 
-<Canvas2D {initialViewBox} legendItems={getLegend(appletObjects)} {axis} {scaleX} {scaleY}>
+<Canvas2D
+  {initialViewBox}
+  legendItems={getLegend(appletObjects)}
+  {axis}
+  {scaleX}
+  {scaleY}
+  labels={{ xLabel: 'n' }}
+>
   <TemplateComponent objects={appletObjects} />
 </Canvas2D>
