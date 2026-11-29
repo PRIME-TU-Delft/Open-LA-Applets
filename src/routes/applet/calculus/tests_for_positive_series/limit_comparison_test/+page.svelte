@@ -78,7 +78,7 @@
       appletObjects.push(
         new Point(new Vector2(i, func1(i)), PrimeColor.orange, {
           shape: 'square',
-          radius: 0.14,
+          radius: 0.15,
           legendText: 'a_n=\\dfrac{1}{2^n-1}'
         })
       );
