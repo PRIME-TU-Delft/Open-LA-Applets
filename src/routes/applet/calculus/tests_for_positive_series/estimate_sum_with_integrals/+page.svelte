@@ -60,7 +60,7 @@
   // APPLET OBJECTS
   // ##############
   const N = 29;
-  const M = 2;
+  const K = 2;
 
   const func = (x: number) => 6 / (x ** 2 + 4) + 6 * Math.exp(-0.5 * (x - 1));
 
@@ -68,7 +68,7 @@
   const { Rectangles, Centers } = $derived.by(() => {
     const Rectangles: Vector2[][] = [];
     const Centers: Vector2[] = [];
-    for (let n = M + 1; n <= N; n++) {
+    for (let n = K + 1; n <= N; n++) {
       const newPoly: Vector2[] = [
         new Vector2(n, 0),
         new Vector2(n + 1, 0),
@@ -113,7 +113,7 @@
         domain: { xMin: 0 },
         stepSize: 0.01,
         integral: {
-          xLeft: M,
+          xLeft: K,
           xRight: N + 1,
           isDashed: true,
           legendText: '\\int_{M}^{\\infty}f(x)\\,dx',
@@ -123,7 +123,7 @@
     );
     Centers.forEach((point, pi) => {
       if (pi < 2) {
-        let subScript = 'M' + '\\!+\\!' + (pi + 1).toFixed(0);
+        let subScript = 'K' + '\\!+\\!' + (pi + 1).toFixed(0);
         appletObjects.push(
           new Text(
             'a_{' + subScript + '}',
@@ -135,12 +135,12 @@
       }
     });
     for (let i = 0; i < 2; i++) {
-      let show = 'M';
+      let show = 'K';
       if (i > 0) {
         show += '\\!+\\!' + i.toFixed(0);
       }
       appletObjects.push(
-        new Text(show, new Vector2(i + M, -0.25), PrimeColor.black, { alignX: 'center' })
+        new Text(show, new Vector2(i + K, -0.25), PrimeColor.black, { alignX: 'center' })
       );
     }
     appletObjects.push(
@@ -157,7 +157,7 @@
     );
     appletObjects.push(
       new Text(
-        'R_M\\leq\\int_{M}^{\\infty}f(x)\\,dx',
+        'R_K\\leq\\int_{K}^{\\infty}f(x)\\,dx',
         new Vector2(4, -3.55 / 2),
         PrimeColor.black,
         { alignX: 'center', alignY: 'center' }
@@ -175,7 +175,7 @@
             fillStyle: 'full',
             fillColor: PrimeColor.blue + PrimeColor.opacity(0.15),
             width: 1,
-            legendText: 'R_M=\\sum_{n=M+1}^{\\infty}a_{n}'
+            legendText: 'R_K=\\sum_{n=K+1}^{\\infty}a_{n}'
           })
         );
       } else {
@@ -194,17 +194,17 @@
         domain: { xMin: 0 },
         stepSize: 0.01,
         integral: {
-          xLeft: M + 1,
+          xLeft: K + 1,
           xRight: N + 1,
           isDashed: true,
-          legendText: '\\int_{M+1}^{\\infty}f(x)\\,dx',
+          legendText: '\\int_{K+1}^{\\infty}f(x)\\,dx',
           color: PrimeColor.pink
         }
       })
     );
     Centers.forEach((point, pi) => {
       if (pi < 2) {
-        let subScript = 'M';
+        let subScript = 'K';
         if (pi > 0) {
           subScript += '\\!+\\!' + pi.toFixed(0);
         }
@@ -219,7 +219,7 @@
       }
     });
     for (let i = 0; i < 2; i++) {
-      let show = 'M';
+      let show = 'K';
       if (i > 0) {
         show += '\\!+\\!' + i.toFixed(0);
       }
@@ -241,7 +241,7 @@
     );
     appletObjects.push(
       new Text(
-        '\\int_{M+1}^{\\infty}f(x)\\,dx\\leq R_M',
+        '\\int_{K+1}^{\\infty}f(x)\\,dx\\leq R_K',
         new Vector2(4, -3.55 / 2),
         PrimeColor.black,
         { alignX: 'center', alignY: 'center' }
