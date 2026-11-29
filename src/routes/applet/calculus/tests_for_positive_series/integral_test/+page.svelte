@@ -31,7 +31,7 @@
 
   // (remove if unnecessary)
   initialViewBox = new ViewBox(
-    new Vector2(-1.5, -2.5), // bottom-left
+    new Vector2(-0.5, -2.5), // bottom-left
     new Vector2(8.5, 8.5), // top-right
     0 // margin
   );
@@ -43,9 +43,9 @@
 
   // (remove if unnecessary)
   axis = {
-    showOrigin: true,
-    showAxisNumbersX: true,
-    showAxisNumbersY: true,
+    showOrigin: false,
+    showAxisNumbersX: false,
+    showAxisNumbersY: false,
     logarithmicX: false,
     logarithmicY: false,
     skipX: 0,
@@ -61,7 +61,7 @@
   // ##############
   const N = 29;
 
-  const func = (x: number) => 5 * Math.exp(-0.5 * x ** 0.9);
+  const func = (x: number) => 10 * Math.exp(-0.5 * x ** 1.1);
 
   // Make the squares and rectangles
   const { Rectangles, Centers } = $derived.by(() => {
@@ -128,6 +128,11 @@
         )
       );
     });
+    for (let i = 1; i < 4; i++) {
+      appletObjects.push(
+        new Text(i.toFixed(0), new Vector2(i, -0.25), PrimeColor.black, { alignX: 'center' })
+      );
+    }
     return appletObjects;
   });
 
@@ -176,6 +181,11 @@
         )
       );
     });
+    for (let i = 1; i < 4; i++) {
+      appletObjects.push(
+        new Text(i.toFixed(0), new Vector2(i, -0.25), PrimeColor.black, { alignX: 'center' })
+      );
+    }
     return appletObjects;
   });
 </script>
