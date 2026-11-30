@@ -27,9 +27,9 @@
 
   // (remove if unnecessary)
   initialViewBox = new ViewBox(
-    new Vector2(0, 0), // bottom-left
-    new Vector2(4, 1), // top-right
-    0.5 // margin
+    new Vector2(-0.8, -1.2), // bottom-left
+    new Vector2(3.8, 2.2), // top-right
+    0 // margin
   );
 
   // ####
@@ -44,8 +44,8 @@
     showAxisNumbersY: true,
     logarithmicX: false,
     logarithmicY: false,
-    skipX: 0,
-    skipY: 0
+    skipX: 1,
+    skipY: 1
   };
 
   // #####
@@ -54,8 +54,8 @@
   // All child components (functions, points, lines, etc.) will auto-scale accordingly.
   // Example: scaleX={2} means 1 unit in world space = 2 display units on the x-axis.
   // Formulas and positions should be written in display (mathematical) space.
-  let scaleX = 1;
-  let scaleY = 1;
+  let scaleX = 4;
+  let scaleY = 4;
 
   // ###########
   // AXIS LABELS
@@ -77,9 +77,9 @@
         legendText: '\\int_0^\\pi \\sin(x) dx',
         color: PrimeColor.darkGreen
       },
-      width: 0.06,
+      width: 0.12,
       legendText: '\\sin(x)'
-    }).addIncludedPoints([new Vector2(0, 0), new Vector2(Math.PI, 0)])
+    }).addIncludedPoints([new Vector2(0, 0), new Vector2(Math.PI, 0)], undefined, 1.5 * 0.12)
   ];
 </script>
 
