@@ -98,8 +98,14 @@
     additionalTicksX={[1, 5, c]}
     additionalTicksY={[fc]}
   />
-  <Latex2D latex="a" position={new Vector2(1, -0.15)} alignX="center" />
-  <Latex2D latex="b" position={new Vector2(5, -0.15)} alignX="center" />
-  <Latex2D latex="c" position={new Vector2(c, -0.15)} alignX="center" />
-  <Latex2D latex="f(c)" position={new Vector2(-0.15, fc)} alignX="right" alignY="center" />
+  <Latex2D latex="a" position={new Vector2(1, -0.15)} alignX="center" fontSize={1.3} />
+  <Latex2D latex="b" position={new Vector2(5, -0.15)} alignX="center" fontSize={1.3} />
+  <Latex2D latex="c" position={new Vector2(c, -0.15)} alignX="center" fontSize={1.3} />
+  <Latex2D
+    latex="f(c)"
+    position={new Vector2(-0.15, fc)}
+    alignX="right"
+    alignY="center"
+    fontSize={1.3}
+  />
 </Canvas2D>
