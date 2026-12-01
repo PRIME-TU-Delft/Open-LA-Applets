@@ -113,7 +113,7 @@
       const denom = pi + 1;
       appletObjects.push(
         new Text(
-          '\\frac{1}{' + denom.toFixed(0) + '}',
+          denom == 1 ? '1' : '\\frac{1}{' + denom.toFixed(0) + '}',
           point.clone().add(new Vector2(0, 0.25)),
           PrimeColor.black,
           { alignX: 'center', alignY: 'bottom' },
