@@ -204,10 +204,7 @@
     );
     Centers.forEach((point, pi) => {
       if (pi < 2) {
-        let subScript = 'K';
-        if (pi > 0) {
-          subScript += '\\!+\\!' + pi.toFixed(0);
-        }
+        let subScript = 'K\\!+\\!' + (pi + 1).toFixed(0);
         appletObjects.push(
           new Text(
             'a_{' + subScript + '}',
