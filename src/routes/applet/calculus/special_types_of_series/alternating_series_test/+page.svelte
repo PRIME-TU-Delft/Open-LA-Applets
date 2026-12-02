@@ -102,7 +102,7 @@
 <Canvas2D {initialViewBox} legendItems={getLegend(appletObjects)} {axis} {scaleX} {scaleY}>
   <TemplateComponent objects={appletObjects} />
   <!-- Draw the 6 first vectors from s_n-1 to s_n  -->
-  {#each partialSums as val, i (i)}
+  {#each partialSums as _val, i (i)}
     {#if i > 0 && i <= 6}
       <Vector2D
         origin={new Vector2(partialSums[i - 1], 7 - i - 0.5)}
