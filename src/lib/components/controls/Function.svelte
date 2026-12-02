@@ -45,7 +45,10 @@
 </script>
 
 {#if func.label}
-  <Latex latex={func.label + ':'} color={func.color.toString()} />
+  <Latex
+    latex={func.label + (func.label.endsWith('=$}') || func.label.endsWith('=') ? '' : ':')}
+    color={func.color.toString()}
+  />
 {/if}
 
 <MathInput class="w-[150px]" {placeholder} error={func.isError} bind:value={func.functionString} />
