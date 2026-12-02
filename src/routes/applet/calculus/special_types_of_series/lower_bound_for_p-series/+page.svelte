@@ -19,54 +19,16 @@
   let initialViewBox: ViewBox | undefined;
   let axis: AxisProps | undefined;
 
-  // ########################
-  // TUTORIAL / DOCUMENTATION
-  // ########################
-  // https://docs.openla.ewi.tudelft.nl/?path=/docs/tutorials-tutorial-template--docs
-  // on this page you can find documentation for the template objects and a tutorial on using them
-
-  // ###############
-  // CAMERA SETTINGS
-  // ###############
-  // choose one or none of the options below - if both are specified, view box will be used
-
-  // (remove if unnecessary)
-  initialViewBox = new ViewBox(
-    new Vector2(-1.5, -2.5), // bottom-left
-    new Vector2(14.5, 3.5), // top-right
-    0 // margin
-  );
-
-  // ####
-  // AXIS
-  // ####
-  // here are the default settings for axis, you can change them
-
-  // (remove if unnecessary)
-  axis = {
-    showOrigin: true,
-    showAxisNumbersX: true,
-    showAxisNumbersY: true,
-    logarithmicX: false,
-    logarithmicY: false,
-    skipX: 0,
-    skipY: 0,
-    showAxisX: true,
-    showAxisY: true,
-    showGridLinesX: true,
-    showGridLinesY: true
-  };
-
   // ##############
   // APPLET OBJECTS
   // ##############
-  const controls = Controls.addSlider(0.5, 0.1, 0.9, 0.1, PrimeColor.purple, {
+  const controls = Controls.addSlider(0.5, 0.1, 0.9, 0.05, PrimeColor.purple, {
     label: toLatexText('$p=$'),
-    valueFn: (v: number) => toLatexText(v.toFixed(1)),
-    animationStep: 0.1,
+    valueFn: (v: number) => toLatexText(v.toFixed(2).replace(/\.?0+$/, '')),
+    animationStep: 1,
     loop: true,
-    playSpeed: 100
-  }).addSlider(4, 0, 12, 1, PrimeColor.orange, {
+    playSpeed: 500
+  }).addSlider(4, 0, 29, 1, PrimeColor.orange, {
     label: toLatexText('$N=$'),
     valueFn: (v: number) => toLatexText(v.toFixed(0)),
     animationStep: 1,
@@ -120,8 +82,8 @@
       const denom = Math.pow(pi + 1, p);
       appletObjects.push(
         new Text(
-          denom == 1 ? '1' : '\\frac{1}{' + denom.toFixed(2) + '}',
-          point.clone().add(new Vector2(0, 0.25)),
+          denom == 1 ? '1' : '\\frac{1}{' + denom.toFixed(2).replace(/\.?0+$/, '') + '}',
+          point.clone().add(new Vector2(0, 0.25 / 4)),
           PrimeColor.black,
           { alignX: 'center', alignY: 'bottom' },
           0.85
@@ -138,6 +100,25 @@
     );
     return appletObjects;
   });
+  initialViewBox = new ViewBox(
+    new Vector2(-1.5, -1), // bottom-left
+    new Vector2(14.5, 2), // top-right
+    0 // margin
+  );
+
+  axis = {
+    showOrigin: true,
+    showAxisNumbersX: true,
+    showAxisNumbersY: true,
+    logarithmicX: false,
+    logarithmicY: false,
+    skipX: 0,
+    skipY: 1,
+    showAxisX: true,
+    showAxisY: true,
+    showGridLinesX: true,
+    showGridLinesY: true
+  };
 </script>
 
 <Canvas2D
@@ -146,6 +127,7 @@
   {axis}
   legendItems={getLegend(appletObjects)}
   labels={{ xLabel: 'x', yLabel: 'y' }}
+  scaleY={4}
 >
   <TemplateComponent objects={appletObjects} />
 </Canvas2D>
