@@ -240,9 +240,12 @@
       return;
     }
 
+    const zoomChanged = targetZoom !== prevCameraTarget.zoom;
     prevCameraTarget = { zoom: targetZoom, position: targetPosition.clone() };
 
-    untrack(() => animateCameraTo(targetZoom, projection.toScreen(targetPosition)));
+    untrack(() =>
+      animateCameraTo(zoomChanged ? targetZoom : cameraZoom, projection.toScreen(targetPosition))
+    );
   });
 
   /** Update camera when viewBox changes (e.g., due to slider changes). */
