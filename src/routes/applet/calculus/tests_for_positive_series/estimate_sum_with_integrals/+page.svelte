@@ -116,7 +116,7 @@
           xLeft: K,
           xRight: N + 1,
           isDashed: true,
-          legendText: '\\int_{M}^{\\infty}f(x)\\,dx',
+          legendText: '\\int_{K}^{\\infty}f(x)\\,dx',
           color: PrimeColor.yellow
         }
       })

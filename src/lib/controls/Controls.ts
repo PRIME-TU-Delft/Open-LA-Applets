@@ -195,6 +195,9 @@ export class Controls<
    * @param dft - default value for the toggle default is false
    * @param title - title for the toggle
    * @param color - color for the toggle default is raspberry
+   * @param options.isSwitch - render as a switch instead of a checkbox
+   * @param options.switchRightSide - label shown on the right side of the switch
+   * @param options.switchRightSideColor - color of the right side label of the switch, default is color
    * @returns this
    */
   addToggle(
@@ -204,9 +207,17 @@ export class Controls<
     options?: {
       isSwitch?: boolean;
       switchRightSide?: string;
+      switchRightSideColor?: ColorString;
     }
   ) {
-    const newToggle = new Toggle(dft, title, color, options?.isSwitch, options?.switchRightSide);
+    const newToggle = new Toggle(
+      dft,
+      title,
+      color,
+      options?.isSwitch,
+      options?.switchRightSide,
+      options?.switchRightSideColor
+    );
     this.isAllowedToAddControl(newToggle);
     return new Controls([...this.controls, newToggle] as const, this._width + newToggle.width);
   }
@@ -225,9 +236,17 @@ export class Controls<
     options?: {
       isSwitch?: boolean;
       switchRightSide?: string;
+      switchRightSideColor?: ColorString;
     }
   ) {
-    const newToggle = new Toggle(dft, title, color, options?.isSwitch, options?.switchRightSide);
+    const newToggle = new Toggle(
+      dft,
+      title,
+      color,
+      options?.isSwitch,
+      options?.switchRightSide,
+      options?.switchRightSideColor
+    );
     return new Controls([newToggle] as const, newToggle.width);
   }
 
