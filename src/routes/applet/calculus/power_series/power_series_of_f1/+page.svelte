@@ -75,7 +75,6 @@
   // ##############
   const func = (x: number) => Math.pow(1 - x, -1);
   function funcT(x: number, n: number, x0: number): number {
-    const f0 = func(x0);
     let value = 0;
     for (let k = 0; k <= n; k++) {
       value += Math.pow(x - x0, k) * Math.pow(1 - x0, -k - 1);
@@ -115,15 +114,25 @@
     )
   ];
 
-  const controls = Controls.addSlider(3, 3, 9, 1, PrimeColor.pink, {
-    label: toLatexText('$N$'),
+  const controls = Controls.addSlider(3, 3, 20, 1, PrimeColor.pink, {
+    label: toLatexText('$N=$'),
     valueFn: (v: number) => toLatexText(v.toFixed(0))
   });
 
   const LegendTs = $derived.by(() => {
     const x = draggables[0].position.x;
-    const n = controls[0];
-    const legendT3 = new LegendItem('s_{N}=\\sum_{n=0}^{N}x^n', PrimeColor.orange, 'square');
+    let text = 's_{\\$3}=\\sum_{n=0}^{\\$3}';
+    if (x == 0) {
+      text += 'x^n';
+    } else if (x > 0) {
+      text += '\\dfrac{(x\\$1)^n}{(1\\$1)^{n-1}}';
+    } else {
+      text += '\\dfrac{(x\\$2)^n}{(1\\$2)^{n-1}}';
+    }
+    const legendT3 = new LegendItem(text, PrimeColor.orange, 'square')
+      .addAutoParam('-' + x.toFixed(1), PrimeColor.darkGreen)
+      .addAutoParam('+' + -x.toFixed(1), PrimeColor.darkGreen)
+      .addAutoParam(controls[0].toFixed(0), PrimeColor.pink);
     return [legendT3];
   });
 </script>
