@@ -20,7 +20,9 @@
     'calculus/limits_at_infinity/one_over_one_plus_e_to_the_minus_x': '$\\frac{1}{1+e^{-x}}$',
     'calculus/limits_at_infinity/sine_of_x_over_x_squared': '$\\sin{\\frac{x}{x^2}}$',
     'calculus/special_types_of_series/lower_bound_for_p-series': 'Lower bound for $p$-series',
-    'calculus/special_types_of_series/upper_bound_for_p-series': 'Upper bound for $p$-series'
+    'calculus/special_types_of_series/upper_bound_for_p-series': 'Upper bound for $p$-series',
+    'calculus/power_series/power_series_of_f1': 'Power series of $\\dfrac{1}{1-x}$',
+    'calculus/power_series/power_series_of_f2': 'Power series of $\\dfrac{1}{5+x}$'
   };
 
   const folderTitles: Record<string, string> = {
