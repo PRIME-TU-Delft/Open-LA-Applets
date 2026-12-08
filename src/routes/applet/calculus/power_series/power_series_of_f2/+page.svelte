@@ -31,8 +31,8 @@
 
   // (remove if unnecessary)
   initialViewBox = new ViewBox(
-    new Vector2(-12.5, -2.5), // bottom-left
-    new Vector2(5, 3.5), // top-right
+    new Vector2(-10.5, -2.5), // bottom-left
+    new Vector2(7.5, 3.5), // top-right
     0.25 // margin
   );
 
@@ -106,7 +106,7 @@
       PrimeColor.pink
     );
     const textT = 't_{\\$1}=\\sum_{n=0}^{\\$1}\\dfrac{(-1)^n}{5^{n+1}}x^n';
-    const legendT = new LegendItem(textT, PrimeColor.darkGreen, 'triangle').addAutoParam(
+    const legendT = new LegendItem(textT, PrimeColor.green, 'triangle').addAutoParam(
       controls[0].toFixed(0),
       PrimeColor.pink
     );
@@ -122,10 +122,10 @@
   {axis}
   {scaleX}
   {scaleY}
-  legendFormulaPosition="top-left"
+  legendFormulaPosition="top-right"
 >
   <TemplateComponent objects={appletObjects} />
   {@const n = controls[0]}
   <ExplicitFunction2D func={(x: number) => funcS(x, n)} color={PrimeColor.orange} width={0.1} />
-  <ExplicitFunction2D func={(x: number) => funcT(x, n)} color={PrimeColor.darkGreen} width={0.1} />
+  <ExplicitFunction2D func={(x: number) => funcT(x, n)} color={PrimeColor.green} width={0.1} />
 </Canvas2D>
