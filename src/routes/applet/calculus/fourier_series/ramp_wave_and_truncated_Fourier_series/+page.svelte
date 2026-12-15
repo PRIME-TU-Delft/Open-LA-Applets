@@ -126,7 +126,10 @@
       );
     }
     appletObjects.push(
-      new FunctionFragment((x: number) => FourierSeriesF(x, N), PrimeColor.orange, { width: 0.1, stepSize:0.01})
+      new FunctionFragment((x: number) => FourierSeriesF(x, N), PrimeColor.orange, {
+        width: 0.1,
+        stepSize: 0.01
+      })
     );
     return appletObjects;
   });
