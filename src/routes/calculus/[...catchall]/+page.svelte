@@ -22,7 +22,8 @@
     'calculus/special_types_of_series/lower_bound_for_p-series': 'Lower bound for $p$-series',
     'calculus/special_types_of_series/upper_bound_for_p-series': 'Upper bound for $p$-series',
     'calculus/power_series/power_series_of_f1': 'Power series of $\\dfrac{1}{1-x}$',
-    'calculus/power_series/power_series_of_f2': 'Power series of $\\dfrac{1}{5+x}$'
+    'calculus/power_series/power_series_of_f2': 'Power series of $\\dfrac{1}{5+x}$',
+    'calculus/power_series/Bessel_functions_0_and_1': 'Bessel functions $J_0$ and $J_1$'
   };
 
   const folderTitles: Record<string, string> = {

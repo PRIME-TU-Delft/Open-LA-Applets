@@ -71,6 +71,8 @@
   "dependencies": {
     "@cortex-js/compute-engine": "^0.55.6",
     "@number-flow/svelte": "^0.4.2",
+    "@stdlib/math-base-special-besselj0": "^0.3.1",
+    "@stdlib/math-base-special-besselj1": "^0.3.1",
     "@sveltejs/adapter-netlify": "^6.0.4",
     "@sveltejs/adapter-node": "^5.5.8",
     "@threlte/core": "^8.7.0",

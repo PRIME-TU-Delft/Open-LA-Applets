@@ -10,6 +10,7 @@
   import Play from '@lucide/svelte/icons/play';
   import { generateUUID } from 'three/src/math/MathUtils.js';
   import { _ } from 'svelte-i18n';
+  import { onMount, untrack } from 'svelte';
   import ControlLabel from './ControlLabel.svelte';
 
   type SliderProps = {
@@ -40,6 +41,8 @@
   let moveRight = $state(false); // direction of the slider
   let label = $derived(slider.valueFn(value));
   let isPlaying = $state(false); // is the slider playing
+  let autoPlaying = false; // playing because of `autoPlay`, so the inactivity stop does not apply
+  let autoPlayTimeout: ReturnType<typeof setTimeout> | undefined;
 
   // interval for playing the slider
   let playInterval: ReturnType<typeof setInterval> | undefined = $state();
@@ -50,6 +53,7 @@
 
   function stopPlaying() {
     isPlaying = false;
+    autoPlaying = false;
     icon = 'Play';
 
     clearInterval(playInterval);
@@ -63,8 +67,9 @@
     }
   }
 
-  function startPlaying() {
+  function startPlaying(auto = false) {
     isPlaying = true;
+    autoPlaying = auto;
     icon = 'Pause';
     slider.onStartChanging();
 
@@ -108,7 +113,7 @@
   $effect(() => {
     if (!activityState.isActive) {
       setTimeout(() => {
-        stopPlaying();
+        if (!autoPlaying) stopPlaying();
       }, 750);
     }
   });
@@ -117,6 +122,24 @@
     if (!isExpanded) {
       stopPlaying();
     }
+  });
+
+  onMount(() => {
+    if (slider.autoPlay && isExpanded) startPlaying(true);
+  });
+
+  // Restart autoplay after the slider has been reset (the reset animates the value back to its default)
+  $effect(() => {
+    if (slider.resetCount === 0 || !slider.autoPlay) return;
+
+    untrack(() => {
+      clearTimeout(autoPlayTimeout);
+      if (isPlaying) stopPlaying();
+
+      if (isExpanded) {
+        autoPlayTimeout = setTimeout(() => startPlaying(true), slider.resetDuration);
+      }
+    });
   });
 </script>
 

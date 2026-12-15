@@ -84,6 +84,7 @@ export class Controls<
    * @param color - color for the slider default is raspberry
    * @param options.animationStep - How fast should the animation go
    * @param options.loop - If the slider bounces or loops during autoplay
+   * @param options.autoPlay - Start playing on load and after every reset of the applet (default: false)
    * @param options.label - label for the slider
    * @param options.valueFn - function to format the value
    * @returns this
@@ -97,6 +98,7 @@ export class Controls<
     options?: {
       label?: string;
       loop?: boolean;
+      autoPlay?: boolean;
       animationStep?: number;
       playSpeed?: number;
       valueFn?: (v: number) => string;
@@ -127,7 +129,8 @@ export class Controls<
         onStartChanging: options?.onStartChanging,
         onStopChanging: options?.onStopChanging,
         onChange: options?.onChange
-      }
+      },
+      options?.autoPlay
     );
 
     this.isAllowedToAddControl(newSlider);
@@ -145,6 +148,7 @@ export class Controls<
    * @param options.animationStep - How fast should the animation go
    * @param options.playSpeed - Duration of each animation step in milliseconds (default: 1000/16 ≈ 62.5ms)
    * @param options.loop - If the slider bounces or loops during autoplay
+   * @param options.autoPlay - Start playing on load and after every reset of the applet (default: false)
    * @param options.label - label for the slider
    * @param options.valueFn - function to format the value
    * @returns this
@@ -158,6 +162,7 @@ export class Controls<
     options?: {
       label?: string;
       loop?: boolean;
+      autoPlay?: boolean;
       animationStep?: number;
       playSpeed?: number;
       valueFn?: (v: number) => string;
@@ -185,7 +190,8 @@ export class Controls<
         onStartChanging: options?.onStartChanging,
         onStopChanging: options?.onStopChanging,
         onChange: options?.onChange
-      }
+      },
+      options?.autoPlay
     );
     return new Controls([newSlider] as const, newSlider.width);
   }
