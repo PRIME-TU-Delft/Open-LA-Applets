@@ -1,9 +1,6 @@
 <script lang="ts">
   // For ease of creating the template applets
-  import {
-    AppletObject,
-    Text
-  } from '$lib/template/TemplateAppletObjects';
+  import { AppletObject, Text } from '$lib/template/TemplateAppletObjects';
   import TemplateComponent from '$lib/template/TemplateComponent.svelte';
   import Canvas2D from '$lib/d3/Canvas2D.svelte';
   import { PrimeColor } from '$lib/utils/PrimeColors';
@@ -41,8 +38,8 @@
     logarithmicY: false,
     skipX: -1,
     skipY: -1,
-    showAxisX:false,
-    showAxisY:false
+    showAxisX: false,
+    showAxisY: false
   };
 
   // #####
@@ -117,7 +114,7 @@
   // (remove if unnecessary)
   const initialViewBox = $derived(
     new ViewBox(
-      new Vector2((-rows / 2 - 0.5) * 1.5 - rows / 8, -rows - rows / 8-1.5), // bottom-left
+      new Vector2((-rows / 2 - 0.5) * 1.5 - rows / 8, -rows - rows / 8 - 1.5), // bottom-left
       new Vector2((rows / 2) * 1.5 + rows / 8, rows / 8), // top-right
       0 // margin
     )
