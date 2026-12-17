@@ -18,7 +18,7 @@ importers:
         version: 0.55.6
       '@number-flow/svelte':
         specifier: ^0.4.2
-        version: 0.4.2(svelte@5.57.3(@typescript-eslint/types@8.72.1))
+        version: 0.4.2(svelte@5.61.1(@typescript-eslint/types@8.76.0))
       '@stdlib/math-base-special-besselj0':
         specifier: ^0.3.1
         version: 0.3.1
@@ -1863,8 +1863,8 @@ packages:
     engines: {node: '>=0.10.0', npm: '>2.7.0'}
     os: [aix, darwin, freebsd, linux, macos, openbsd, sunos, win32, windows]
 
-  '@storybook/addon-a11y@10.6.6':
-    resolution: {integrity: sha512-+LdCNVDELDqYWWbWkMX8LH9CXxDXnizfzvyJUVfkdF5CPZFRZu1xpv+jvLBFEumw/sQmizPZUXlw8zbdO1jvEQ==}
+  '@storybook/addon-a11y@10.6.10':
+    resolution: {integrity: sha512-7K1Mzq7R5eVjfzq2CHR0Qp4u36Z4aHnfTFAmjP8EAnIIMTesqTVXWgioynIpMCxhZGamYBDcrM0UUHK0D1d9tQ==}
     peerDependencies:
       storybook: ^10.6.10
 
@@ -5622,7 +5622,7 @@ snapshots:
       '@stdlib/utils-constructor-name': 0.2.3
       '@stdlib/utils-global': 0.2.3
 
-  '@storybook/addon-a11y@10.6.6(storybook@10.6.6(@types/react@19.2.17)(prettier@3.9.10)(react@19.3.1))':
+  '@storybook/addon-a11y@10.6.10(storybook@10.6.10(@types/react@19.2.17)(prettier@3.10.3)(react@19.3.1))':
     dependencies:
       '@storybook/global': 5.0.0
       axe-core: 4.14.1
