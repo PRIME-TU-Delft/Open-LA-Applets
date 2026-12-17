@@ -121,7 +121,7 @@
       Math.max((0.12 * N) / 10, 0.12)
     ),
     new Draggable(
-      new Vector2(0, -0.25),
+      new Vector2(0, -1),
       PrimeColor.green,
       undefined,
       SnapToGridm,
