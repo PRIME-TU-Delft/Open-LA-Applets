@@ -34,6 +34,10 @@ export class Slider implements Controller<number> {
   type = 'sliders';
   label = $state('');
   loop = false;
+  autoPlay = false;
+  // Incremented on every reset so that the slider component can restart autoplay
+  resetCount = $state(0);
+  resetDuration = 750;
   valueFn: (v: number) => string;
   labelFormat?: (v: number) => ReturnType<Snippet>;
   onRelease: (v: number) => void;
@@ -53,7 +57,8 @@ export class Slider implements Controller<number> {
     animationStep = 0.25,
     valueFormat: ((v: number) => ReturnType<Snippet>) | undefined = undefined,
     playSpeed: number = 1000 / 16,
-    changeFunctions: ChangeFunctions = {}
+    changeFunctions: ChangeFunctions = {},
+    autoPlay: boolean = false
   ) {
     this.defaultValue = defaultValue;
     this.min = min;
@@ -65,6 +70,7 @@ export class Slider implements Controller<number> {
     this.color = color;
     this.label = label;
     this.loop = loop;
+    this.autoPlay = autoPlay;
     this.valueFn = valueFn;
     this.onRelease =
       changeFunctions.onRelease ??
@@ -118,6 +124,9 @@ export class Slider implements Controller<number> {
   }
 
   reset(ms: number = 750, timeSteps: number = 20) {
+    this.resetDuration = ms;
+    this.resetCount++;
+
     // this.value = this.defaultValue;
     const delta = this.defaultValue - this.value;
 

@@ -16,14 +16,19 @@
 
 {#if toggle.label != undefined}
   <Label class="inline-flex items-center" for="checkbox-{uuid}">
-    <Latex latex={toggle.label || ''} />
+    <Latex latex={toggle.label || ''} color={toggle.color} />
   </Label>
 {/if}
 
-<Switch id="switch-{uuid}" bind:checked={toggle.value as boolean} />
+<Switch
+  id="switch-{uuid}"
+  bind:checked={toggle.value as boolean}
+  class="data-[state=checked]:bg-[var(--on-bg)] data-[state=unchecked]:bg-[var(--off-bg)]"
+  style="--off-bg: {toggle.color}; --on-bg: {toggle.switchRightSideColor}"
+/>
 
 {#if toggle.switchRightSide != undefined}
   <Label class="inline-flex items-center" for="checkbox-{uuid}">
-    <Latex latex={toggle.switchRightSide || ''} />
+    <Latex latex={toggle.switchRightSide || ''} color={toggle.switchRightSideColor} />
   </Label>
 {/if}

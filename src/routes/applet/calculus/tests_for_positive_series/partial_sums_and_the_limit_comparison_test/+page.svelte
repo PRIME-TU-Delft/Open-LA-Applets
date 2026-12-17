@@ -81,7 +81,7 @@
         new Point(new Vector2(i, cumSum2[i]), PrimeColor.blue, {
           shape: 'circle',
           radius: 0.15,
-          legendText: '\\sum_{n=1}^{N}b_n=\\sum_{n=1}^{N}\\dfrac{1}{1\\sqrt{n}}'
+          legendText: '\\sum_{n=1}^{N}b_n=\\sum_{n=1}^{N}\\dfrac{1}{\\sqrt{n}}'
         })
       );
     } else {

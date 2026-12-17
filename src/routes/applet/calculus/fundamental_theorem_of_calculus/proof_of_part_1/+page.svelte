@@ -80,8 +80,8 @@
     skipY={-1}
     additionalTicksX={[1, 5, x, x + h]}
   />
-  <Latex2D latex="a" position={new Vector2(1, -0.15)} alignX="right" />
-  <Latex2D latex="b" position={new Vector2(5, -0.15)} alignX="left" />
-  <Latex2D latex="x" position={new Vector2(x, -0.15)} alignX="right" />
-  <Latex2D latex="x+h" position={new Vector2(x + h, -0.15)} alignX="left" />
+  <Latex2D latex="a" position={new Vector2(1, -0.15)} alignX="right" fontSize={1.3} />
+  <Latex2D latex="b" position={new Vector2(5, -0.15)} alignX="left" fontSize={1.3} />
+  <Latex2D latex="x" position={new Vector2(x, -0.15)} alignX="right" fontSize={1.3} />
+  <Latex2D latex="x+h" position={new Vector2(x + h, -0.15)} alignX="left" fontSize={1.3} />
 </Canvas2D>

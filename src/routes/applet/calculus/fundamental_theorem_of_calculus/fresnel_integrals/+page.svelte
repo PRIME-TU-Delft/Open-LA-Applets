@@ -190,6 +190,7 @@
       position={new Vector2(draggablePoint[0].position.x, -0.3)}
       alignX="center"
       alignY="top"
+      fontSize={1.3}
     />
   </GridCanvas2D>
 
@@ -210,6 +211,7 @@
       position={new Vector2(draggablePoint[0].position.x, -0.3)}
       alignX="center"
       alignY="top"
+      fontSize={1.3}
     />
     <ExplicitFunction2D
       func={(x: number) =>
@@ -260,6 +262,7 @@
       position={new Vector2(draggablePoint[0].position.x, -0.3)}
       alignX="center"
       alignY="top"
+      fontSize={1.3}
     />
   </GridCanvas2D>
 
@@ -280,6 +283,7 @@
       position={new Vector2(draggablePoint[0].position.x, -0.3)}
       alignX="center"
       alignY="top"
+      fontSize={1.3}
     />
     <ExplicitFunction2D
       func={(x: number) =>

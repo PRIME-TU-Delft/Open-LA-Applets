@@ -114,6 +114,7 @@
     alignY="top"
     offset={new Vector2(0, -0.15)}
     background={PrimeColor.white}
+    fontSize={1.3}
   />
   <Latex2D
     latex={toLatexText('$t_{n+1}$')}
@@ -122,6 +123,7 @@
     alignY="top"
     offset={new Vector2(0, -0.15)}
     background={PrimeColor.white}
+    fontSize={1.3}
   />
   <Latex2D
     latex="f(t_n,y(t_n))"
@@ -130,5 +132,6 @@
     alignY="center"
     offset={new Vector2(-0.15, 0)}
     background={PrimeColor.white}
+    fontSize={1.3}
   />
 </Canvas2D>

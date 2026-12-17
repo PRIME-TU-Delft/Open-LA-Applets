@@ -84,6 +84,7 @@ export class Controls<
    * @param color - color for the slider default is raspberry
    * @param options.animationStep - How fast should the animation go
    * @param options.loop - If the slider bounces or loops during autoplay
+   * @param options.autoPlay - Start playing on load and after every reset of the applet (default: false)
    * @param options.label - label for the slider
    * @param options.valueFn - function to format the value
    * @returns this
@@ -97,6 +98,7 @@ export class Controls<
     options?: {
       label?: string;
       loop?: boolean;
+      autoPlay?: boolean;
       animationStep?: number;
       playSpeed?: number;
       valueFn?: (v: number) => string;
@@ -127,7 +129,8 @@ export class Controls<
         onStartChanging: options?.onStartChanging,
         onStopChanging: options?.onStopChanging,
         onChange: options?.onChange
-      }
+      },
+      options?.autoPlay
     );
 
     this.isAllowedToAddControl(newSlider);
@@ -145,6 +148,7 @@ export class Controls<
    * @param options.animationStep - How fast should the animation go
    * @param options.playSpeed - Duration of each animation step in milliseconds (default: 1000/16 ≈ 62.5ms)
    * @param options.loop - If the slider bounces or loops during autoplay
+   * @param options.autoPlay - Start playing on load and after every reset of the applet (default: false)
    * @param options.label - label for the slider
    * @param options.valueFn - function to format the value
    * @returns this
@@ -158,6 +162,7 @@ export class Controls<
     options?: {
       label?: string;
       loop?: boolean;
+      autoPlay?: boolean;
       animationStep?: number;
       playSpeed?: number;
       valueFn?: (v: number) => string;
@@ -185,7 +190,8 @@ export class Controls<
         onStartChanging: options?.onStartChanging,
         onStopChanging: options?.onStopChanging,
         onChange: options?.onChange
-      }
+      },
+      options?.autoPlay
     );
     return new Controls([newSlider] as const, newSlider.width);
   }
@@ -195,6 +201,9 @@ export class Controls<
    * @param dft - default value for the toggle default is false
    * @param title - title for the toggle
    * @param color - color for the toggle default is raspberry
+   * @param options.isSwitch - render as a switch instead of a checkbox
+   * @param options.switchRightSide - label shown on the right side of the switch
+   * @param options.switchRightSideColor - color of the right side label of the switch, default is color
    * @returns this
    */
   addToggle(
@@ -204,9 +213,17 @@ export class Controls<
     options?: {
       isSwitch?: boolean;
       switchRightSide?: string;
+      switchRightSideColor?: ColorString;
     }
   ) {
-    const newToggle = new Toggle(dft, title, color, options?.isSwitch, options?.switchRightSide);
+    const newToggle = new Toggle(
+      dft,
+      title,
+      color,
+      options?.isSwitch,
+      options?.switchRightSide,
+      options?.switchRightSideColor
+    );
     this.isAllowedToAddControl(newToggle);
     return new Controls([...this.controls, newToggle] as const, this._width + newToggle.width);
   }
@@ -225,9 +242,17 @@ export class Controls<
     options?: {
       isSwitch?: boolean;
       switchRightSide?: string;
+      switchRightSideColor?: ColorString;
     }
   ) {
-    const newToggle = new Toggle(dft, title, color, options?.isSwitch, options?.switchRightSide);
+    const newToggle = new Toggle(
+      dft,
+      title,
+      color,
+      options?.isSwitch,
+      options?.switchRightSide,
+      options?.switchRightSideColor
+    );
     return new Controls([newToggle] as const, newToggle.width);
   }
 

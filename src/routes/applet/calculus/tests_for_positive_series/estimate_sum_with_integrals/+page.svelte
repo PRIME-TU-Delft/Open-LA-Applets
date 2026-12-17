@@ -116,7 +116,7 @@
           xLeft: K,
           xRight: N + 1,
           isDashed: true,
-          legendText: '\\int_{M}^{\\infty}f(x)\\,dx',
+          legendText: '\\int_{K}^{\\infty}f(x)\\,dx',
           color: PrimeColor.yellow
         }
       })
@@ -204,10 +204,7 @@
     );
     Centers.forEach((point, pi) => {
       if (pi < 2) {
-        let subScript = 'K';
-        if (pi > 0) {
-          subScript += '\\!+\\!' + pi.toFixed(0);
-        }
+        let subScript = 'K\\!+\\!' + (pi + 1).toFixed(0);
         appletObjects.push(
           new Text(
             'a_{' + subScript + '}',

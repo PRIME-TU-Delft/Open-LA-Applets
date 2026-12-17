@@ -18,13 +18,15 @@ export class Toggle implements Controller<boolean> {
   type = 'toggle';
   isSwitch: boolean = false;
   switchRightSide = $state(undefined) as string | undefined;
+  switchRightSideColor: string | undefined = undefined;
 
   constructor(
     defaultValue: boolean,
     label: string | undefined = undefined,
     color: string = PrimeColor.blue,
     isSwitch: boolean = false,
-    switchRightSide: string | undefined = undefined
+    switchRightSide: string | undefined = undefined,
+    switchRightSideColor: string | undefined = undefined
   ) {
     this.defaultValue = defaultValue;
     this.value = defaultValue;
@@ -32,6 +34,7 @@ export class Toggle implements Controller<boolean> {
     this.label = label;
     this.isSwitch = isSwitch;
     this.switchRightSide = switchRightSide;
+    this.switchRightSideColor = switchRightSideColor ?? color;
   }
 
   static Default = new Toggle(false);

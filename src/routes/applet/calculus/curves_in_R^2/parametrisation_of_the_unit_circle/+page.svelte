@@ -160,6 +160,7 @@
     alignX="center"
     color={PrimeColor.cyan}
     background={PrimeColor.white + PrimeColor.opacity(0.5)}
+    fontSize={1.2}
   />
   <Latex2D
     latex="\sin(t)"
@@ -168,6 +169,7 @@
     alignY="center"
     color={PrimeColor.green}
     background={PrimeColor.white + PrimeColor.opacity(0.5)}
+    fontSize={1.2}
   />
   <Point2D color={PrimeColor.cyan} position={new Vector2(xC, 0)} shape="triangle" radius={0.15} />
   <Point2D color={PrimeColor.green} position={new Vector2(0, yC)} shape="triangle" radius={0.15} />
@@ -177,16 +179,36 @@
     alignX={xC > 0 ? 'left' : 'right'}
     alignY={yC > 0 ? 'bottom' : 'top'}
     color={PrimeColor.pink}
+    fontSize={1.2}
   />
-  <Latex2D latex="t=0" position={new Vector2(3.15, -0.15)} alignX="left" alignY="top" />
-  <Latex2D latex="t=\pi" position={new Vector2(-3.15, -0.15)} alignX="right" alignY="top" />
+  <Latex2D
+    latex="t=0"
+    position={new Vector2(3.15, -0.15)}
+    alignX="left"
+    alignY="top"
+    fontSize={1.2}
+  />
+  <Latex2D
+    latex="t=\pi"
+    position={new Vector2(-3.15, -0.15)}
+    alignX="right"
+    alignY="top"
+    fontSize={1.2}
+  />
   <Latex2D
     latex="t=\frac12\pi"
     position={new Vector2(-0.15, 3.15)}
     alignX="right"
     alignY="bottom"
+    fontSize={1.2}
   />
-  <Latex2D latex="t=\frac32\pi" position={new Vector2(-0.15, -3.15)} alignX="right" alignY="top" />
+  <Latex2D
+    latex="t=\frac32\pi"
+    position={new Vector2(-0.15, -3.15)}
+    alignX="right"
+    alignY="top"
+    fontSize={1.2}
+  />
   <Angle2D
     startAngle={0}
     endAngle={theta(draggables[0].position)}

@@ -98,7 +98,7 @@
     draggablePoint[0].value = new Vector2(x, 0);
     return new Vector2(x, 0);
   }
-  const initX = 1;
+  const initX = 1.3;
   const draggablePoint = [
     new Draggable(
       new Vector2(initX, 0),
@@ -157,6 +157,7 @@
       position={new Vector2(draggablePoint[0].position.x, -0.3)}
       alignX="center"
       alignY="top"
+      fontSize={1.3}
     />
   </GridCanvas2D>
 
@@ -175,6 +176,7 @@
       position={new Vector2(draggablePoint[0].position.x, -0.3)}
       alignX="center"
       alignY="top"
+      fontSize={1.3}
     />
     <ExplicitFunction2D
       func={(x: number) =>
