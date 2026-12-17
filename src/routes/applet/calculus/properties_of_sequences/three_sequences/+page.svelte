@@ -78,7 +78,7 @@
 
   const initialViewBox = $derived(
     new ViewBox(
-      new Vector2((-8 * N) / 10, -4), // bottom-left
+      new Vector2((-3 * N) / 10, -4), // bottom-left
       new Vector2(N + 0.5, A(N) + 2), // top-right
       0 // margin
     )
@@ -86,21 +86,21 @@
 
   const LegendA = $derived.by(() => {
     return new LegendItem(
-      '\\left(a_n\\right)_{n=1}^{\\$1}=\\left(\\dfrac{n}{2}\\right)_{n=1}^{\\$1}',
+      '\\left(a_n\\right)_{n=1}^{\\$1}',
       PrimeColor.blue,
       'square'
     ).addAutoParam(N.toFixed(0), PrimeColor.pink);
   });
   const LegendB = $derived.by(() => {
     return new LegendItem(
-      '\\left(b_n\\right)_{n=1}^{\\$1}=\\left(\\dfrac{5}{n^2}\\right)_{n=1}^{\\$1}',
+      '\\left(b_n\\right)_{n=1}^{\\$1}',
       PrimeColor.orange,
       'circle'
     ).addAutoParam(N.toFixed(0), PrimeColor.pink);
   });
   const LegendC = $derived.by(() => {
     return new LegendItem(
-      '\\left(c_n\\right)_{n=1}^{\\$1}=\\left(\\dfrac{5}{2}+\\cos(n\\pi)\\right)_{n=1}^{\\$1}',
+      '\\left(c_n\\right)_{n=1}^{\\$1}',
       PrimeColor.green,
       'triangle'
     ).addAutoParam(N.toFixed(0), PrimeColor.pink);
