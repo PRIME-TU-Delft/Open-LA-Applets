@@ -105,7 +105,7 @@
   const end = 30;
   const prevent = baseWidth / 2;
 
-  const controls = Controls.addSlider(5, 0, 50, 1, PrimeColor.orange, {
+  const controls = Controls.addSlider(5, 1, 50, 1, PrimeColor.orange, {
     label: toLatexText('$N=$'),
 
     valueFn: (v: number) => toLatexText('$' + v.toFixed(0) + '$')

@@ -96,6 +96,21 @@
       return truncatedSum;
     }
   }
+  function FourierSeriesFodd(x: number, N: number): number {
+    const a0 = 0;
+    if (N == 0) {
+      return a0 / 2;
+    } else {
+      let truncatedSum = a0 / 2;
+      for (let n = 1; n <= N; n++) {
+        let an = 0;
+        truncatedSum += an * Math.cos(((n * Math.PI) / L) * x);
+        const bn = (4 * Math.pow(-1, n + 1)) / (n * Math.PI);
+        truncatedSum += bn * Math.sin(((n * Math.PI) / L) * x);
+      }
+      return truncatedSum;
+    }
+  }
 
   const baseWidth = 0.12;
 
@@ -103,7 +118,7 @@
   const end = -start;
   const prevent = baseWidth / 100;
 
-  const controls = Controls.addSlider(5, 0, 50, 1, PrimeColor.orange, {
+  const controls = Controls.addSlider(1, 1, 30, 1, PrimeColor.orange, {
     label: toLatexText('$N=$'),
 
     valueFn: (v: number) => toLatexText('$' + v.toFixed(0) + '$')
@@ -127,12 +142,28 @@
         stepSize: 0.01
       })
     );
+    appletObjects.push(
+      new FunctionFragment((x: number) => FourierSeriesFodd(x, N), PrimeColor.green, {
+        width: 0.1,
+        stepSize: 0.01,
+        isDashed: true
+      })
+    );
     return appletObjects;
   });
 
   const legendItems: LegendItem[] = [
     new LegendItem('f_{\\text{even}}(x)', PrimeColor.blue),
-    new LegendItem(toLatexText('Truncated Fourier series'), PrimeColor.orange)
+    new LegendItem(
+      toLatexText('Truncated Fourier series of $f_{\\text{even}}(x)$'),
+      PrimeColor.orange
+    ),
+    new LegendItem(
+      toLatexText('Truncated Fourier series of $f_{\\text{odd}}(x)$'),
+      PrimeColor.green,
+      undefined,
+      'dashed'
+    )
   ];
 </script>
 
