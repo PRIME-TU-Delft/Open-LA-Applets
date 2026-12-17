@@ -23,7 +23,9 @@
     'calculus/special_types_of_series/upper_bound_for_p-series': 'Upper bound for $p$-series',
     'calculus/power_series/power_series_of_f1': 'Power series of $\\dfrac{1}{1-x}$',
     'calculus/power_series/power_series_of_f2': 'Power series of $\\dfrac{1}{5+x}$',
-    'calculus/power_series/Bessel_functions_0_and_1': 'Bessel functions $J_0$ and $J_1$'
+    'calculus/power_series/Bessel_functions_0_and_1': 'Bessel functions $J_0$ and $J_1$',
+    'calculus/properties_of_sequences/sequence_an_with_f':
+      'A sequence $(a_n)_{n=1}^{\\infty}$ with $a_n=\\dfrac{n}{n+1}$ and the function $f(x)=\\dfrac{x}{x+1}$'
   };
 
   const folderTitles: Record<string, string> = {
