@@ -54,7 +54,7 @@
   // ##############
   // APPLET OBJECTS
   // ##############
-  const controls = Controls.addSlider(8, 2, 30, 1, PrimeColor.blue, {
+  const controls = Controls.addSlider(8, 2, 15, 1, PrimeColor.blue, {
     label: toLatexText('$N=$'),
     valueFn: (v: number) => toLatexText('$' + v.toFixed(0) + '$')
   });
