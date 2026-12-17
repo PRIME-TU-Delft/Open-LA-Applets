@@ -27,7 +27,9 @@
     'calculus/properties_of_sequences/sequence_an_with_f':
       'A sequence $(a_n)_{n=1}^{\\infty}$ with $a_n=\\dfrac{n}{n+1}$ and the function $f(x)=\\dfrac{x}{x+1}$',
     'calculus/properties_of_sequences/sequence_bn_with_g':
-      'A sequence $(b_n)_{n=1}^{\\infty}$ with $b_n=\\dfrac{2n}{n^2+1}$ and the function $g(x)=\\dfrac{2x}{x^2+1}$'
+      'A sequence $(b_n)_{n=1}^{\\infty}$ with $b_n=\\dfrac{2n}{n^2+1}$ and the function $g(x)=\\dfrac{2x}{x^2+1}$',
+    'calculus/properties_of_sequences/sequence_an_with_f_and_bounds':
+      'A sequence $(a_n)_{n=1}^{\\infty}$ with $a_n=\\dfrac{n}{n+1}$, the function $f(x)=\\dfrac{x}{x+1}$ and upper and lower bounds',
   };
 
   const folderTitles: Record<string, string> = {
