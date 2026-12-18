@@ -145,8 +145,7 @@
     appletObjects.push(
       new FunctionFragment((x: number) => FourierSeriesFodd(x, N), PrimeColor.green, {
         width: 0.1,
-        stepSize: 0.01,
-        isDashed: true
+        stepSize: 0.01
       })
     );
     return appletObjects;
@@ -161,8 +160,7 @@
     new LegendItem(
       toLatexText('Truncated Fourier series of $f_{\\text{odd}}(x)$'),
       PrimeColor.green,
-      undefined,
-      'dashed'
+      undefined
     )
   ];
 </script>
