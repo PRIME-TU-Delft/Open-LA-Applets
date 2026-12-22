@@ -2,13 +2,12 @@
   import { Controls } from '$lib/controls/Controls';
   import Canvas2D from '$lib/d3/Canvas2D.svelte';
   import Point2D from '$lib/d3/Point2D.svelte';
-  import { Formula, Formulas } from '$lib/utils/Formulas';
-  import { integral, round, roundString } from '$lib/utils/MathLib';
+  import { round, roundString } from '$lib/utils/MathLib';
   import { PrimeColor } from '$lib/utils/PrimeColors';
   import { Vector2 } from 'three';
   import { Draggable } from '$lib/controls/Draggables.svelte';
   import ExplicitFunction2D from '$lib/d3/ExplicitFunction2D.svelte';
-  import Parallelogram2D from '$lib/d3/Parallelogram2D.svelte';
+  import Polygon2D from '$lib/d3/Polygon2D.svelte';
   import { page } from '$app/state';
   import { appletState } from '$lib/stores/applet.svelte';
   import { parseNumericalOrLatex } from '$lib/utils/Params';
@@ -40,22 +39,17 @@
   let defaultN = parseInt(searchParams.get('n') || '5');
 
   const methods = [
-    'applets.calculus.riemann_sum.riemann_sum_2d.middle',
-    'applets.calculus.riemann_sum.riemann_sum_2d.left',
-    'applets.calculus.riemann_sum.riemann_sum_2d.right',
-    'applets.calculus.riemann_sum.random',
-    'applets.calculus.riemann_sum.min',
-    'applets.calculus.riemann_sum.max'
+    'applets.calculus.approximating_integrals.composite_rules.left',
+    'applets.calculus.approximating_integrals.composite_rules.right',
+    'applets.calculus.approximating_integrals.composite_rules.trapezium'
   ];
 
   let defaultRule = methods[0];
   const ruleParam = searchParams.get('rule');
 
-  if (ruleParam == 'left') defaultRule = methods[1];
-  else if (ruleParam == 'right') defaultRule = methods[2];
-  else if (ruleParam == 'random') defaultRule = methods[3];
-  else if (ruleParam == 'min') defaultRule = methods[4];
-  else if (ruleParam == 'max') defaultRule = methods[5];
+  if (ruleParam == 'left') defaultRule = methods[0];
+  else if (ruleParam == 'right') defaultRule = methods[1];
+  else if (ruleParam == 'trapezium') defaultRule = methods[2];
 
   let currentFuctionString = '';
 
@@ -76,8 +70,8 @@
 
   const currentMethod = $derived(
     controls[1]
-      .replace('applets.calculus.riemann_sum.', '')
-      .replace('riemann_sum_2d.', '')
+      .replace('applets.calculus.approximating_integrals.', '')
+      .replace('composite_rules.', '')
       .toLowerCase()
   );
 
@@ -94,7 +88,7 @@
     new Draggable(
       new Vector2(defaultXR.value, 0),
       PrimeColor.orange,
-      'x_R',
+      'b',
       xrSnapFunc,
       undefined,
       'bottom'
@@ -102,7 +96,7 @@
     new Draggable(
       new Vector2(defaultXL.value, 0),
       PrimeColor.orange,
-      'x_L',
+      'a',
       xlSnapFunc,
       undefined,
       'bottom'
@@ -114,110 +108,49 @@
 
   const func = $derived(controls[0]);
 
-  const func_display = '\\int_{\\$1}^{\\$2} \\$4 \\, d' + xAxisLetter + ' &= \\$3';
   const numRectangles = $derived(round(controls[2], 0));
-
-  const formulas = $derived.by(() => {
-    const dx = (xR - xL) / numRectangles;
-    const integralResult = integral(func, xL, xR);
-
-    const f1 = new Formula(func_display)
-      .addAutoParam(round(xL), PrimeColor.orange)
-      .addAutoParam(round(xR), PrimeColor.orange)
-      .addAutoParam(round(integralResult, 7), PrimeColor.blue)
-      .addAutoParam(functionLetter + '(' + xAxisLetter + ')', PrimeColor.blue);
-
-    const riemannSum = rects.reduce((sum, rect) => sum + rect.height * dx, 0);
-    const riemann_display =
-      '\\sum_{i=1}^{\\$2} f(x_i^*) \\Delta ' +
-      xAxisLetter +
-      ' &= \\$1\\\\ ~~\\Delta ' +
-      xAxisLetter +
-      '&=\\$3';
-
-    const f2 = new Formula(riemann_display)
-      .addAutoParam(round(riemannSum, 7), PrimeColor.orange)
-      .addAutoParam(numRectangles, PrimeColor.raspberry)
-      .addAutoParam(round(dx, 4), PrimeColor.raspberry);
-
-    return new Formulas(f1, f2).align();
-  });
 
   const rects = $derived.by(() => {
     const dx = (xR - xL) / numRectangles;
     const newRects = [];
     for (let i = 0; i < numRectangles; i++) {
-      let x: number;
-      if (currentMethod === 'left') {
-        x = xL + i * dx;
-      } else if (currentMethod === 'right') {
-        x = xL + (i + 1) * dx;
-      } else if (currentMethod === 'middle') {
-        x = xL + (i + 0.5) * dx;
-      } else if (currentMethod === 'random') {
-        x = xL + i * dx + Math.random() * dx;
-      } else if (currentMethod === 'min') {
-        // Find the minimum value of func in [x1, x2] by sampling
-        const x1 = xL + i * dx;
-        const x2 = x1 + dx;
-        const samples = 100;
-        let minX = x1;
-        let minY = func(x1);
-        for (let s = 1; s <= samples; s++) {
-          const xs = x1 + (s * (x2 - x1)) / samples;
-          const ys = func(xs);
-          if (ys < minY) {
-            minY = ys;
-            minX = xs;
-          }
-        }
-        x = minX;
-      } else if (currentMethod === 'max') {
-        // Find the maximum value of func in [x1, x2] by sampling
-        const x1 = xL + i * dx;
-        const x2 = x1 + dx;
-        const samples = 10;
-        let maxX = x1;
-        let maxY = func(x1);
-        for (let s = 1; s <= samples; s++) {
-          const xs = x1 + (s * (x2 - x1)) / samples;
-          const ys = func(xs);
-          if (ys > maxY) {
-            maxY = ys;
-            maxX = xs;
-          }
-        }
-        x = maxX;
-      } else {
-        x = xL + i * dx; // fallback to left method
-      }
-      const samplePosition = new Vector2(x, func(x));
       const x1 = xL + i * dx;
       const x2 = x1 + dx;
-      const y = func(x);
 
-      newRects.push({
-        points: [
-          new Vector2(x2, Math.min(0, y)),
-          new Vector2(x1, Math.min(0, y)),
-          new Vector2(x2, Math.max(0, y))
-        ] as [Vector2, Vector2, Vector2],
-        height: y,
-        samplePosition: samplePosition
-      });
+      if (currentMethod === 'trapezium') {
+        const y1 = func(x1);
+        const y2 = func(x2);
+        newRects.push({
+          points: [new Vector2(x1, 0), new Vector2(x1, y1), new Vector2(x2, y2), new Vector2(x2, 0)]
+        });
+      } else {
+        const y = func(currentMethod === 'right' ? x2 : x1);
+        newRects.push({
+          points: [new Vector2(x1, 0), new Vector2(x1, y), new Vector2(x2, y), new Vector2(x2, 0)]
+        });
+      }
     }
     return newRects;
   });
 
-  const sampledPoints = $derived.by(() => {
-    return rects.map((rect) => new Vector2(rect.samplePosition.x, 0));
+  // The trapezium rule samples every partition point; the other rules sample one point per interval
+  const samples = $derived.by(() => {
+    const dx = (xR - xL) / numRectangles;
+    const indices = Array.from({ length: numRectangles }, (_, i) =>
+      currentMethod === 'right' ? i + 1 : i
+    );
+    if (currentMethod === 'trapezium') indices.push(numRectangles);
+    return indices.map((i) => {
+      const x = xL + i * dx;
+      return new Vector2(x, func(x));
+    });
   });
 
   appletState.URLParamsInfo = [
     {
       paramKey: 'rule',
-      defaultValue: 'middle',
-      description: 'Default integration rule (middle, left, right, random, min, max)',
+      defaultValue: 'left',
+      description: 'Default integration rule (left, right, trapezium)',
       currentValue: () => currentMethod
     },
     {
@@ -262,11 +195,9 @@
 <Canvas2D
   axis={{ showAxisNumbersX: true, showAxisNumbersY: true }}
   {controls}
-  {formulas}
   {draggables}
   {initialViewBox}
   labels={{ xLabel: xAxisLetter, yLabel: `${functionLetter}(${xAxisLetter})` }}
-  showFormulasDefault
 >
   <ExplicitFunction2D
     {func}
@@ -276,31 +207,18 @@
   />
 
   {#each rects as rect, index (index)}
-    <Parallelogram2D points={rect.points} color={PrimeColor.orange} fillStyle="dashed" />
+    <Polygon2D points={rect.points} color={PrimeColor.orange} fillStyle="dashed" />
   {/each}
 
-  {#each rects as rect, index (index)}
+  {#each samples as sample, index (index)}
     <Point2D
-      position={rect.samplePosition}
+      position={sample}
       color={PrimeColor.orange}
       radius={0.06}
-      text={`${round(rect.height, 2)}`}
+      text={`${round(sample.y, 2)}`}
       showTextOnlyOnHover={true}
       fontSize={0.5}
-      offset={Math.max(rect.points[0].y, rect.points[1].y) > 0
-        ? new Vector2(0, 0.3)
-        : new Vector2(0, -0.1)}
-    />
-  {/each}
-
-  {#each sampledPoints as point, index (index)}
-    <Point2D
-      position={point}
-      color={PrimeColor.grey}
-      radius={0.05}
-      text={`x_{${index + 1}}^*`}
-      fontSize={0.4}
-      offset={new Vector2(0, -0.05)}
+      offset={sample.y > 0 ? new Vector2(0, 0.3) : new Vector2(0, -0.1)}
     />
   {/each}
 </Canvas2D>

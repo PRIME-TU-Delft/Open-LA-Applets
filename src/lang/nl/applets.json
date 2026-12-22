@@ -9,26 +9,26 @@
     }
   },
   "calculus": {
-    "integration": {
+    "approximating_integrals": {
       "simple_methods": {
-        "left": "Linker Rechthoekregel",
-        "right": "Rechter Rechthoekregel",
+        "left": "Linkerrechthoekregel",
+        "right": "Rechterrechthoekregel",
         "trapezium": "Trapeziumregel"
       },
       "method_errors": {
         "title": "Fouten in regels voor samengestelde integratie",
         "absolute_error": "Absolute fout",
-        "left": "Linker Rechthoek",
-        "right": "Rechter Rechthoek",
-        "trapezium": "Trapezium"
+        "left": "Linkerrechthoekregel",
+        "right": "Rechterrechthoekregel",
+        "trapezium": "Trapeziumregel"
+      },
+      "composite_rules": {
+        "trapezium": "Trapeziumregel",
+        "left": "Linkerrechthoekregel",
+        "right": "Rechterrechthoekregel"
       }
     },
     "riemann_sum": {
-      "riemann_sum_2d": {
-        "middle": "Midden",
-        "left": "Links",
-        "right": "Rechts"
-      },
       "riemann_sum_3d": {
         "center": "Middelpunt"
       },
@@ -165,7 +165,7 @@
       "distributions": {
         "continuous": "Continu",
         "discrete": "Discreet",
-        "bernouli": "Bernoulli",
+        "bernoulli": "Bernoulli",
         "binomial": "Binomiaal",
         "geometric": "Geometrisch",
         "poisson": "Poisson",

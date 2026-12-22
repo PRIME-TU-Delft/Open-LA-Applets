@@ -9,7 +9,7 @@
     }
   },
   "calculus": {
-    "integration": {
+    "approximating_integrals": {
       "simple_methods": {
         "left": "Left Rectangle rule",
         "right": "Right Rectangle rule",
@@ -18,17 +18,17 @@
       "method_errors": {
         "title": "Errors of composite integration rules",
         "absolute_error": "Absolute error",
-        "left": "Left",
-        "right": "Right",
-        "trapezium": "Trapezium"
+        "left": "Left Rectangle rule",
+        "right": "Right Rectangle rule",
+        "trapezium": "Trapezium rule"
+      },
+      "composite_rules": {
+        "trapezium": "Trapezium rule",
+        "left": "Left Rectangle rule",
+        "right": "Right Rectangle rule"
       }
     },
     "riemann_sum": {
-      "riemann_sum_2d": {
-        "middle": "Middle",
-        "left": "Left",
-        "right": "Right"
-      },
       "riemann_sum_3d": {
         "center": "Center"
       },
@@ -165,7 +165,7 @@
       "distributions": {
         "continuous": "Continuous",
         "discrete": "Discrete",
-        "bernouli": "Bernouli",
+        "bernoulli": "Bernoulli",
         "binomial": "Binomial",
         "geometric": "Geometric",
         "poisson": "Poisson",

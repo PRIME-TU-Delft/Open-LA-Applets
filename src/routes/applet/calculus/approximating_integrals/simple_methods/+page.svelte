@@ -43,22 +43,22 @@
   const searchParams = page?.url?.searchParams;
   const ruleParam = searchParams.get('rule');
 
-  let defaultRule = 'applets.calculus.integration.simple_methods.left';
+  let defaultRule = 'applets.calculus.approximating_integrals.simple_methods.left';
 
   if (ruleParam === 'right') {
-    defaultRule = 'applets.calculus.integration.simple_methods.right';
+    defaultRule = 'applets.calculus.approximating_integrals.simple_methods.right';
   } else if (ruleParam === 'trapezium') {
-    defaultRule = 'applets.calculus.integration.simple_methods.trapezium';
+    defaultRule = 'applets.calculus.approximating_integrals.simple_methods.trapezium';
   }
 
   const controls = Controls.addDropdown(defaultRule, [
-    'applets.calculus.integration.simple_methods.left',
-    'applets.calculus.integration.simple_methods.right',
-    'applets.calculus.integration.simple_methods.trapezium'
+    'applets.calculus.approximating_integrals.simple_methods.left',
+    'applets.calculus.approximating_integrals.simple_methods.right',
+    'applets.calculus.approximating_integrals.simple_methods.trapezium'
   ]);
 
   const currentRule = $derived(
-    controls[0].replace('applets.calculus.integration.simple_methods.', '')
+    controls[0].replace('applets.calculus.approximating_integrals.simple_methods.', '')
   );
 
   const xR = $derived(draggables[0].position.x);

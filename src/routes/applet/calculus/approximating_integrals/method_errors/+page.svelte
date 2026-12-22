@@ -69,17 +69,17 @@
   })
     .addToggle(
       true,
-      toLatexText($_('applets.calculus.integration.method_errors.left')),
+      toLatexText($_('applets.calculus.approximating_integrals.method_errors.left')),
       PrimeColor.orange
     )
     .addToggle(
       true,
-      toLatexText($_('applets.calculus.integration.method_errors.right')),
+      toLatexText($_('applets.calculus.approximating_integrals.method_errors.right')),
       PrimeColor.blue
     )
     .addToggle(
       true,
-      toLatexText($_('applets.calculus.integration.method_errors.trapezium')),
+      toLatexText($_('applets.calculus.approximating_integrals.method_errors.trapezium')),
       PrimeColor.darkGreen
     );
 
@@ -92,17 +92,17 @@
 
   const legendItems = $derived([
     new LegendItem(
-      toLatexText($_('applets.calculus.integration.simple_methods.left')),
+      toLatexText($_('applets.calculus.approximating_integrals.simple_methods.left')),
       PrimeColor.orange,
       Shape.Circle
     ),
     new LegendItem(
-      toLatexText($_('applets.calculus.integration.simple_methods.right')),
+      toLatexText($_('applets.calculus.approximating_integrals.simple_methods.right')),
       PrimeColor.blue,
       Shape.Square
     ),
     new LegendItem(
-      toLatexText($_('applets.calculus.integration.simple_methods.trapezium')),
+      toLatexText($_('applets.calculus.approximating_integrals.simple_methods.trapezium')),
 
       PrimeColor.darkGreen,
       Shape.Triangle
@@ -153,11 +153,11 @@
     logarithmicY: true
   }}
   {initialViewBox}
-  title={$_('applets.calculus.integration.method_errors.title')}
+  title={$_('applets.calculus.approximating_integrals.method_errors.title')}
   labels={{
     xLabel: 'h',
     xLabelPosition: 'center',
-    yLabel: `\\text{${$_('applets.calculus.integration.method_errors.absolute_error')}}`,
+    yLabel: `\\text{${$_('applets.calculus.approximating_integrals.method_errors.absolute_error')}}`,
     yLabelPosition: 'center',
     yLabelOffset: new Vector2(0.4, 0),
     yLabelRotate: true
