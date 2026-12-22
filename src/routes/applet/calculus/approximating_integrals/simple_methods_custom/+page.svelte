@@ -5,13 +5,10 @@
   import Canvas2D from '$lib/d3/Canvas2D.svelte';
   import ExplicitFunction2D from '$lib/d3/ExplicitFunction2D.svelte';
   import Latex2D from '$lib/d3/Latex2D.svelte';
-  import Line2D from '$lib/d3/Line2D.svelte';
   import Parallelogram2D from '$lib/d3/Parallelogram2D.svelte';
   import Point2D from '$lib/d3/Point2D.svelte';
   import Polygon2D from '$lib/d3/Polygon2D.svelte';
   import { appletState } from '$lib/stores/applet.svelte';
-  import { Formula, Formulas } from '$lib/utils/Formulas';
-  import { referenceIntegral, round } from '$lib/utils/MathLib';
   import { parseNumericalOrLatex } from '$lib/utils/Params';
   import { PrimeColor } from '$lib/utils/PrimeColors';
   import { _ } from 'svelte-i18n';
@@ -38,16 +35,12 @@
   const searchParams = page?.url?.searchParams;
   const ruleParam = searchParams.get('rule');
 
-  let defaultRule = 'applets.calculus.integration.simple_methods.left';
+  let defaultRule = 'applets.calculus.approximating_integrals.simple_methods.left';
 
   if (ruleParam === 'right') {
-    defaultRule = 'applets.calculus.integration.simple_methods.right';
-  } else if (ruleParam === 'trapezoid') {
-    defaultRule = 'applets.calculus.integration.simple_methods.trapezoid';
-  } else if (ruleParam === 'midpoint') {
-    defaultRule = 'applets.calculus.integration.simple_methods.midpoint';
-  } else if (ruleParam === 'simpson') {
-    defaultRule = 'applets.calculus.integration.simple_methods.simpson';
+    defaultRule = 'applets.calculus.approximating_integrals.simple_methods.right';
+  } else if (ruleParam === 'trapezium') {
+    defaultRule = 'applets.calculus.approximating_integrals.simple_methods.trapezium';
   }
 
   let defaultFunction = searchParams.get('function') || '\\sqrt{1 + {\\cos{(x)}}^2 }';
@@ -59,22 +52,20 @@
     defaultFunction = defaultFunction.replaceAll('x', xAxisLetter);
   }
 
-  let currentFuctionString = '';
+  let currentFunctionString = '';
 
   const controls = Controls.addFunction(
     defaultFunction,
-    `${functionLetter}(${xAxisLetter})`,
+    `${functionLetter}(${xAxisLetter})=`,
     PrimeColor.blue,
     xAxisLetter,
     (latex: string) => {
-      currentFuctionString = latex;
+      currentFunctionString = latex;
     }
   ).addDropdown(defaultRule, [
-    'applets.calculus.integration.simple_methods.left',
-    'applets.calculus.integration.simple_methods.right',
-    'applets.calculus.integration.simple_methods.trapezoid',
-    'applets.calculus.integration.simple_methods.midpoint',
-    'applets.calculus.integration.simple_methods.simpson'
+    'applets.calculus.approximating_integrals.simple_methods.left',
+    'applets.calculus.approximating_integrals.simple_methods.right',
+    'applets.calculus.approximating_integrals.simple_methods.trapezium'
   ]);
 
   const urlXL = searchParams.get('xL');
@@ -86,14 +77,11 @@
   let defaultXL: number = xLResult.value;
   let defaultXR: number = xRResult.value;
 
-  let isXLLatex = xLResult.isLatex;
-  let isXRLatex = xRResult.isLatex;
-
   const draggables = [
     new Draggable(
       new Vector2(defaultXR, 0),
       PrimeColor.orange,
-      `{${xAxisLetter}}_R`,
+      `b`,
       xrSnapFunc,
       undefined,
       'bottom'
@@ -101,7 +89,7 @@
     new Draggable(
       new Vector2(defaultXL, 0),
       PrimeColor.orange,
-      `${xAxisLetter}_L`,
+      `a`,
       xlSnapFunc,
       undefined,
       'bottom'
@@ -119,73 +107,24 @@
   };
 
   const currentRule = $derived(
-    controls[1].replace('applets.calculus.integration.simple_methods.', '')
+    controls[1].replace('applets.calculus.approximating_integrals.simple_methods.', '')
   );
 
   const xR = $derived(draggables[0].position.x);
   const xL = $derived(draggables[1].position.x);
 
-  const xM = $derived((xL + xR) / 2);
-
-  const simpsonQuadraticFunc = $derived((x: number) => {
-    const yL = func(xL);
-    const yM = func(xM);
-    const yR = func(xR);
-
-    const L0 = ((x - xM) * (x - xR)) / ((xL - xM) * (xL - xR));
-    const L1 = ((x - xL) * (x - xR)) / ((xM - xL) * (xM - xR));
-    const L2 = ((x - xL) * (x - xM)) / ((xR - xL) * (xR - xM));
-
-    return yL * L0 + yM * L1 + yR * L2;
-  });
-
-  const area = $derived.by(() => {
-    if (currentRule == 'left') return func(xL) * (xR - xL);
-    if (currentRule == 'right') return func(xR) * (xR - xL);
-    if (currentRule == 'trapezoid') return ((func(xL) + func(xR)) * (xR - xL)) / 2;
-    if (currentRule == 'midpoint') return func(xM) * (xR - xL);
-
-    if (currentRule == 'simpson') return ((xR - xL) / 6) * (func(xL) + 4 * func(xM) + func(xR));
-
-    return 0;
-  });
-
-  const formulas = $derived.by(() => {
-    const ref = referenceIntegral(func, xL, xR);
-    const integralDisplay = ref.confident ? round(ref.value, 7) : '?';
-
-    let f = new Formulas(
-      new Formula(`\\int_{\\$1}^{\\$2} \\$4 \\,d${xAxisLetter} = \\$3`)
-        .addAutoParam(isXLLatex && xL == defaultXL ? urlXL || '' : round(xL), PrimeColor.orange)
-        .addAutoParam(isXRLatex && xR == defaultXR ? urlXR || '' : round(xR), PrimeColor.orange)
-        .addAutoParam(integralDisplay, PrimeColor.blue)
-        .addAutoParam(`${functionLetter}(${xAxisLetter})`, PrimeColor.blue),
-      new Formula('\\text{\\$1} = \\$2')
-        .addAutoParam($_('applets.common.area'))
-        .addAutoParam(round(area, 7), PrimeColor.orange)
-    ).align();
-
-    if (currentRule == 'simpson') {
-      f[1] = new Formula(
-        `\\frac{{${xAxisLetter}}_R - {${xAxisLetter}}_L}{6}(${functionLetter}({${xAxisLetter}}_L) + 4 ${functionLetter}({${xAxisLetter}}_M) + ${functionLetter}({${xAxisLetter}}_R)) = \\$1`
-      ).addAutoParam(round(area, 7), PrimeColor.orange);
-    }
-
-    return f;
-  });
-
   appletState.URLParamsInfo = [
     {
       paramKey: 'rule',
       defaultValue: 'left',
-      description: 'Default integration rule (left, right, trapezoid, midpoint, simpson)',
+      description: 'Default integration rule (left, right, trapezium)',
       currentValue: () => currentRule
     },
     {
       paramKey: 'function',
       defaultValue: '\\sqrt{1 + {\\cos{(x)}}^2 }',
       description: 'Default function value, in latex form',
-      currentValue: () => currentFuctionString
+      currentValue: () => currentFunctionString
     },
     {
       paramKey: 'xL',
@@ -216,11 +155,9 @@
 
 <Canvas2D
   {draggables}
-  {formulas}
   {controls}
   {initialViewBox}
   labels={{ xLabel: xAxisLetter, yLabel: `${functionLetter}(${xAxisLetter})` }}
-  showFormulasDefault
 >
   <ExplicitFunction2D
     {func}
@@ -248,15 +185,7 @@
       strokeWidth={1}
       fillStyle="dashed"
     />
-  {:else if currentRule == 'midpoint'}
-    <Parallelogram2D
-      points={[new Vector2(xL, 0), new Vector2(xR, 0), new Vector2(xL, func(xM))]}
-      color={PrimeColor.orange + PrimeColor.opacity(0.6)}
-      strokeColor={PrimeColor.orange}
-      strokeWidth={1}
-      fillStyle="dashed"
-    />
-  {:else if currentRule == 'trapezoid'}
+  {:else if currentRule == 'trapezium'}
     <Polygon2D
       points={[
         new Vector2(xL, 0),
@@ -271,77 +200,28 @@
     />
   {/if}
 
-  {#if currentRule != 'right' && currentRule != 'midpoint'}
+  {#if currentRule != 'right'}
     <Point2D color={PrimeColor.orange} position={new Vector2(xL, func(xL))} />
     <Latex2D
       position={new Vector2(xL - 0.1, funcPoints(xL) + 0.6)}
-      latex={`${functionLetter}({${xAxisLetter}}_L)`}
+      latex={`${functionLetter}(a)`}
       color={PrimeColor.orange}
     />
   {:else if currentRule == 'right'}
     <Point2D color={PrimeColor.orange} position={new Vector2(xR, func(xR))} />
     <Latex2D
       position={new Vector2(xR - 0.1, funcPoints(xR) + 0.6)}
-      latex={`${functionLetter}({${xAxisLetter}}_R)`}
+      latex={`${functionLetter}(b)`}
       color={PrimeColor.orange}
     />
   {/if}
 
-  {#if currentRule == 'trapezoid' || currentRule == 'simpson'}
+  {#if currentRule == 'trapezium'}
     <Point2D color={PrimeColor.orange} position={new Vector2(xR, func(xR))} />
     <Latex2D
       position={new Vector2(xR - 0.1, funcPoints(xR) + 0.6)}
-      latex={`${functionLetter}({${xAxisLetter}}_R)`}
+      latex={`${functionLetter}(b)`}
       color={PrimeColor.orange}
-    />
-  {/if}
-
-  {#if currentRule == 'simpson' || currentRule == 'midpoint'}
-    <Point2D color={PrimeColor.orange} position={new Vector2(xM, 0)} />
-    <Latex2D
-      position={new Vector2(xM - 0.1, -0.05)}
-      latex={`{${xAxisLetter}}_M`}
-      color={PrimeColor.orange}
-    />
-
-    <Point2D color={PrimeColor.orange} position={new Vector2(xM, func(xM))} />
-    <Latex2D
-      position={new Vector2(xM - 0.1, funcPoints(xM) + 0.6)}
-      latex={`${functionLetter}({${xAxisLetter}}_M)`}
-      color={PrimeColor.orange}
-    />
-  {/if}
-
-  {#if currentRule == 'simpson'}
-    <Line2D
-      start={new Vector2(xL, 0)}
-      end={new Vector2(xR, 0)}
-      color={PrimeColor.orange}
-      width={0.05}
-    />
-    <Line2D
-      start={new Vector2(xL, 0)}
-      end={new Vector2(xL, func(xL))}
-      color={PrimeColor.orange}
-      width={0.05}
-    />
-    <Line2D
-      start={new Vector2(xR, 0)}
-      end={new Vector2(xR, func(xR))}
-      color={PrimeColor.orange}
-      width={0.05}
-    />
-
-    <ExplicitFunction2D
-      func={simpsonQuadraticFunc}
-      color={PrimeColor.orange}
-      xMin={xL}
-      xMax={xR}
-      integral={{
-        xLeft: xL,
-        xRight: xR,
-        fillStyle: 'dashed'
-      }}
     />
   {/if}
 </Canvas2D>

@@ -1,0 +1,143 @@
+<script lang="ts">
+  import { page } from '$app/state';
+  import { Controls } from '$lib/controls/Controls';
+  import { Draggable } from '$lib/controls/Draggables.svelte';
+  import Canvas2D from '$lib/d3/Canvas2D.svelte';
+  import ExplicitFunction2D from '$lib/d3/ExplicitFunction2D.svelte';
+  import Latex2D from '$lib/d3/Latex2D.svelte';
+  import Parallelogram2D from '$lib/d3/Parallelogram2D.svelte';
+  import Point2D from '$lib/d3/Point2D.svelte';
+  import Polygon2D from '$lib/d3/Polygon2D.svelte';
+  import { appletState } from '$lib/stores/applet.svelte';
+  import { PrimeColor } from '$lib/utils/PrimeColors';
+  import { _ } from 'svelte-i18n';
+  import { Vector2 } from 'three';
+  import { ViewBox } from '$lib/d3/ViewBox';
+
+  let initialViewBox: ViewBox | undefined;
+
+  initialViewBox = new ViewBox(
+    new Vector2(-3, -2), // bottom-left
+    new Vector2(11, 6), // top-right
+    0.5 // margin
+  );
+
+  let func = (x: number) => {
+    return 4 / Math.sqrt(x + 1);
+  };
+
+  let xlSnapFunc = (p: Vector2) => {
+    let x = Math.max(Math.min(p.x, xR), -0.99);
+    return new Vector2(x, 0);
+  };
+  let xrSnapFunc = (p: Vector2) => {
+    let x = Math.max(p.x, xL);
+    return new Vector2(x, 0);
+  };
+
+  const draggables = [
+    new Draggable(new Vector2(4.5, 0), PrimeColor.orange, 'b', xrSnapFunc, undefined, 'bottom'),
+    new Draggable(new Vector2(1.5, 0), PrimeColor.orange, 'a', xlSnapFunc, undefined, 'bottom')
+  ];
+
+  const searchParams = page?.url?.searchParams;
+  const ruleParam = searchParams.get('rule');
+
+  let defaultRule = 'applets.calculus.approximating_integrals.simple_methods.left';
+
+  if (ruleParam === 'right') {
+    defaultRule = 'applets.calculus.approximating_integrals.simple_methods.right';
+  } else if (ruleParam === 'trapezium') {
+    defaultRule = 'applets.calculus.approximating_integrals.simple_methods.trapezium';
+  }
+
+  const controls = Controls.addDropdown(defaultRule, [
+    'applets.calculus.approximating_integrals.simple_methods.left',
+    'applets.calculus.approximating_integrals.simple_methods.right',
+    'applets.calculus.approximating_integrals.simple_methods.trapezium'
+  ]);
+
+  const currentRule = $derived(
+    controls[0].replace('applets.calculus.approximating_integrals.simple_methods.', '')
+  );
+
+  const xR = $derived(draggables[0].position.x);
+  const xL = $derived(draggables[1].position.x);
+
+  appletState.URLParamsInfo = [
+    {
+      paramKey: 'rule',
+      defaultValue: 'left',
+      description: 'Default integration rule (left, right, trapezium)',
+      currentValue: () => currentRule
+    }
+  ];
+</script>
+
+<Canvas2D {draggables} {controls} {initialViewBox} labels={{ xLabel: 'x', yLabel: 'f(x)' }}>
+  <ExplicitFunction2D
+    {func}
+    color={PrimeColor.blue}
+    integral={{
+      xLeft: xL,
+      xRight: xR,
+      fillStyle: 'full'
+    }}
+  />
+
+  {#if currentRule == 'left'}
+    <Parallelogram2D
+      points={[new Vector2(xL, 0), new Vector2(xR, 0), new Vector2(xL, func(xL))]}
+      color={PrimeColor.orange + PrimeColor.opacity(0.6)}
+      strokeColor={PrimeColor.orange}
+      strokeWidth={1}
+      fillStyle="dashed"
+    />
+  {:else if currentRule == 'right'}
+    <Parallelogram2D
+      points={[new Vector2(xL, 0), new Vector2(xR, 0), new Vector2(xL, func(xR))]}
+      color={PrimeColor.orange + PrimeColor.opacity(0.6)}
+      strokeColor={PrimeColor.orange}
+      strokeWidth={1}
+      fillStyle="dashed"
+    />
+  {:else if currentRule == 'trapezium'}
+    <Polygon2D
+      points={[
+        new Vector2(xL, 0),
+        new Vector2(xR, 0),
+        new Vector2(xR, func(xR)),
+        new Vector2(xL, func(xL))
+      ]}
+      color={PrimeColor.orange + PrimeColor.opacity(0.6)}
+      strokeColor={PrimeColor.orange}
+      strokeWidth={1}
+      fillStyle="dashed"
+    />
+  {/if}
+
+  {#if currentRule != 'right'}
+    <Point2D color={PrimeColor.orange} position={new Vector2(xL, func(xL))} />
+    <Latex2D
+      position={new Vector2(xL - 0.1, func(xL) + 0.6)}
+      latex="f(a)"
+      color={PrimeColor.orange}
+    />
+  {:else if currentRule == 'right'}
+    <Point2D color={PrimeColor.orange} position={new Vector2(xR, func(xR))} />
+    <Latex2D
+      position={new Vector2(xR - 0.1, func(xR) + 0.6)}
+      latex="f(b)"
+      color={PrimeColor.orange}
+    />
+  {/if}
+
+  {#if currentRule == 'trapezium'}
+    <Point2D color={PrimeColor.orange} position={new Vector2(xR, func(xR))} />
+    <Latex2D
+      position={new Vector2(xR - 0.1, func(xR) + 0.6)}
+      latex="f(b)"
+      color={PrimeColor.orange}
+    />
+  {/if}
+</Canvas2D>

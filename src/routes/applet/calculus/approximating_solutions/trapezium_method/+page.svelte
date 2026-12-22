@@ -114,11 +114,7 @@
     })
   ];
 
-  const legendApprox = new LegendItem(
-    toLatexText('Trapezoidal method'),
-    PrimeColor.orange,
-    'circle'
-  );
+  const legendApprox = new LegendItem(toLatexText('Trapezium method'), PrimeColor.orange, 'circle');
 </script>
 
 <Canvas2D

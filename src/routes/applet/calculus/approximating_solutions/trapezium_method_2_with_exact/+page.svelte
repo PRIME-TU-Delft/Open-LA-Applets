@@ -10,6 +10,10 @@
   import { Controls } from '$lib/controls/Controls';
   import { LegendItem } from '$lib/utils/Legend';
   import Line2D from '$lib/d3/Line2D.svelte';
+  import { AppletObject, FunctionFragment } from '$lib/template/TemplateAppletObjects';
+  import TemplateComponent from '$lib/template/TemplateComponent.svelte';
+  import { getLegend } from '$lib/template/ObjectFormulas';
+  import InfiniteLine2D from '$lib/d3/InfiniteLine2D.svelte';
 
   let initialViewBox: ViewBox | undefined;
   let xAxisLabel: string | undefined;
@@ -68,7 +72,7 @@
   // ##############
   // APPLET OBJECTS
   // ##############
-  const controls = Controls.addSlider(3, -3, 3, -1, PrimeColor.pink, {
+  const controls = Controls.addSlider(0, -3, 3, -1, PrimeColor.pink, {
     label: toLatexText('$\\Delta t=$'),
     valueFn: (v: number) => {
       if (v >= 0) {
@@ -140,29 +144,60 @@
     }
     return [tNum, yNum];
   });
+  // EXACT solution
+  const ExactSolution = (t: number) =>
+    (150 *
+      (95 +
+        Math.sqrt(9345) +
+        (-95 + Math.sqrt(9345)) * Math.exp((1 / 10) * Math.sqrt(623 / 15) * t))) /
+    (483 +
+      5 * Math.sqrt(9345) +
+      (-483 + 5 * Math.sqrt(9345)) * Math.exp((1 / 10) * Math.sqrt(623 / 15) * t));
 
   const legendApprox = new LegendItem(
     toLatexText('Forward Euler method'),
-    PrimeColor.orange + PrimeColor.opacity(0.75),
-    'circle'
+    PrimeColor.orange,
+    'circle',
+    'dashed'
   );
 
   const legendApproxB = new LegendItem(
     toLatexText('Backward Euler method'),
-    PrimeColor.darkGreen + PrimeColor.opacity(0.75),
-    'circle'
+    PrimeColor.darkGreen,
+    'circle',
+    'dashed'
   );
   const legendApproxT = new LegendItem(
-    toLatexText('Trapezoidal method'),
+    toLatexText('Trapezium method'),
     PrimeColor.pink,
-    'circle'
+    'circle',
+    'dashed'
   );
+  const legendTime = new LegendItem(toLatexText('$t=15$'), PrimeColor.raspberry, 'square');
+
+  const appletObjects: AppletObject[] = [
+    new FunctionFragment(ExactSolution, PrimeColor.darkBlue, {
+      domain: {
+        xMin: 0,
+        xMax: 64
+      },
+      width: 0.08,
+      legendText: toLatexText('Exact solution'),
+      shape: 'square'
+    })
+  ];
 </script>
 
 <Canvas2D
   {controls}
   {initialViewBox}
-  legendItems={[legendApprox, legendApproxB, legendApproxT]}
+  legendItems={[
+    ...getLegend(appletObjects),
+    legendApprox,
+    legendApproxB,
+    legendApproxT,
+    legendTime
+  ]}
   labels={{ xLabel: xAxisLabel ?? undefined, yLabel: yAxisLabel ?? undefined }}
   {axis}
   {scaleX}
@@ -183,24 +218,31 @@
       <Line2D
         start={new Vector2(tNum[i], yNum[i])}
         end={new Vector2(tNum[i - 1], yNum[i - 1])}
-        color={PrimeColor.orange + PrimeColor.opacity(0.75)}
-        isDashed={false}
+        color={PrimeColor.orange}
+        isDashed={true}
         width={0.1}
       />
       <Line2D
         start={new Vector2(tNumB[i], yNumB[i])}
         end={new Vector2(tNumB[i - 1], yNumB[i - 1])}
-        color={PrimeColor.darkGreen + PrimeColor.opacity(0.75)}
-        isDashed={false}
+        color={PrimeColor.darkGreen}
+        isDashed={true}
         width={0.1}
       />
       <Line2D
         start={new Vector2(tNumT[i], yNumT[i])}
         end={new Vector2(tNumT[i - 1], yNumT[i - 1])}
         color={PrimeColor.pink}
-        isDashed={false}
+        isDashed={true}
         width={0.1}
       />
     {/if}
   {/each}
+  <TemplateComponent objects={appletObjects} />
+  <InfiniteLine2D
+    origin={new Vector2(15, 0)}
+    direction={new Vector2(0, 1)}
+    color={PrimeColor.raspberry}
+    width={0.08}
+  />
 </Canvas2D>
