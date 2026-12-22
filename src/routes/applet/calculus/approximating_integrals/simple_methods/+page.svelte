@@ -9,8 +9,6 @@
   import Point2D from '$lib/d3/Point2D.svelte';
   import Polygon2D from '$lib/d3/Polygon2D.svelte';
   import { appletState } from '$lib/stores/applet.svelte';
-  import { Formula, Formulas } from '$lib/utils/Formulas';
-  import { round } from '$lib/utils/MathLib';
   import { PrimeColor } from '$lib/utils/PrimeColors';
   import { _ } from 'svelte-i18n';
   import { Vector2 } from 'three';
@@ -26,9 +24,6 @@
 
   let func = (x: number) => {
     return 4 / Math.sqrt(x + 1);
-  };
-  let intFunc = (x: number) => {
-    return 8 * Math.sqrt(x + 1);
   };
 
   let xlSnapFunc = (p: Vector2) => {
@@ -69,28 +64,6 @@
   const xR = $derived(draggables[0].position.x);
   const xL = $derived(draggables[1].position.x);
 
-  const area = $derived.by(() => {
-    if (currentRule == 'left') return func(xL) * (xR - xL);
-    if (currentRule == 'right') return func(xR) * (xR - xL);
-    if (currentRule == 'trapezium') return ((func(xL) + func(xR)) * (xR - xL)) / 2;
-
-    return 0;
-  });
-
-  const formulas = $derived.by(() => {
-    let f = new Formulas(
-      new Formula('\\int_{\\$1}^{\\$2} f(x) \\,dx &= \\$3')
-        .addAutoParam(round(xL), PrimeColor.orange)
-        .addAutoParam(round(xR), PrimeColor.orange)
-        .addAutoParam(round(intFunc(xR) - intFunc(xL), 7), PrimeColor.blue),
-      new Formula('\\text{\\$1} &= \\$2')
-        .addAutoParam($_('applets.common.area'))
-        .addAutoParam(round(area, 7), PrimeColor.orange)
-    ).align();
-
-    return f;
-  });
-
   appletState.URLParamsInfo = [
     {
       paramKey: 'rule',
@@ -101,14 +74,7 @@
   ];
 </script>
 
-<Canvas2D
-  {draggables}
-  {formulas}
-  {controls}
-  {initialViewBox}
-  labels={{ xLabel: 'x', yLabel: 'f(x)' }}
-  showFormulasDefault={false}
->
+<Canvas2D {draggables} {controls} {initialViewBox} labels={{ xLabel: 'x', yLabel: 'f(x)' }}>
   <ExplicitFunction2D
     {func}
     color={PrimeColor.blue}

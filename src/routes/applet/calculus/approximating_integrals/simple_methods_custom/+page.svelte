@@ -9,8 +9,6 @@
   import Point2D from '$lib/d3/Point2D.svelte';
   import Polygon2D from '$lib/d3/Polygon2D.svelte';
   import { appletState } from '$lib/stores/applet.svelte';
-  import { Formula, Formulas } from '$lib/utils/Formulas';
-  import { referenceIntegral, round } from '$lib/utils/MathLib';
   import { parseNumericalOrLatex } from '$lib/utils/Params';
   import { PrimeColor } from '$lib/utils/PrimeColors';
   import { _ } from 'svelte-i18n';
@@ -58,7 +56,7 @@
 
   const controls = Controls.addFunction(
     defaultFunction,
-    `${functionLetter}(${xAxisLetter})`,
+    `${functionLetter}(${xAxisLetter})=`,
     PrimeColor.blue,
     xAxisLetter,
     (latex: string) => {
@@ -79,14 +77,11 @@
   let defaultXL: number = xLResult.value;
   let defaultXR: number = xRResult.value;
 
-  let isXLLatex = xLResult.isLatex;
-  let isXRLatex = xRResult.isLatex;
-
   const draggables = [
     new Draggable(
       new Vector2(defaultXR, 0),
       PrimeColor.orange,
-      `{${xAxisLetter}}_R`,
+      `b`,
       xrSnapFunc,
       undefined,
       'bottom'
@@ -94,7 +89,7 @@
     new Draggable(
       new Vector2(defaultXL, 0),
       PrimeColor.orange,
-      `${xAxisLetter}_L`,
+      `a`,
       xlSnapFunc,
       undefined,
       'bottom'
@@ -117,32 +112,6 @@
 
   const xR = $derived(draggables[0].position.x);
   const xL = $derived(draggables[1].position.x);
-
-  const area = $derived.by(() => {
-    if (currentRule == 'left') return func(xL) * (xR - xL);
-    if (currentRule == 'right') return func(xR) * (xR - xL);
-    if (currentRule == 'trapezium') return ((func(xL) + func(xR)) * (xR - xL)) / 2;
-
-    return 0;
-  });
-
-  const formulas = $derived.by(() => {
-    const ref = referenceIntegral(func, xL, xR);
-    const integralDisplay = ref.confident ? round(ref.value, 7) : '?';
-
-    let f = new Formulas(
-      new Formula(`\\int_{\\$1}^{\\$2} \\$4 \\,d${xAxisLetter} = \\$3`)
-        .addAutoParam(isXLLatex && xL == defaultXL ? urlXL || '' : round(xL), PrimeColor.orange)
-        .addAutoParam(isXRLatex && xR == defaultXR ? urlXR || '' : round(xR), PrimeColor.orange)
-        .addAutoParam(integralDisplay, PrimeColor.blue)
-        .addAutoParam(`${functionLetter}(${xAxisLetter})`, PrimeColor.blue),
-      new Formula('\\text{\\$1} = \\$2')
-        .addAutoParam($_('applets.common.area'))
-        .addAutoParam(round(area, 7), PrimeColor.orange)
-    ).align();
-
-    return f;
-  });
 
   appletState.URLParamsInfo = [
     {
@@ -186,11 +155,9 @@
 
 <Canvas2D
   {draggables}
-  {formulas}
   {controls}
   {initialViewBox}
   labels={{ xLabel: xAxisLetter, yLabel: `${functionLetter}(${xAxisLetter})` }}
-  showFormulasDefault
 >
   <ExplicitFunction2D
     {func}
@@ -237,14 +204,14 @@
     <Point2D color={PrimeColor.orange} position={new Vector2(xL, func(xL))} />
     <Latex2D
       position={new Vector2(xL - 0.1, funcPoints(xL) + 0.6)}
-      latex={`${functionLetter}({${xAxisLetter}}_L)`}
+      latex={`${functionLetter}(a)`}
       color={PrimeColor.orange}
     />
   {:else if currentRule == 'right'}
     <Point2D color={PrimeColor.orange} position={new Vector2(xR, func(xR))} />
     <Latex2D
       position={new Vector2(xR - 0.1, funcPoints(xR) + 0.6)}
-      latex={`${functionLetter}({${xAxisLetter}}_R)`}
+      latex={`${functionLetter}(b)`}
       color={PrimeColor.orange}
     />
   {/if}
@@ -253,7 +220,7 @@
     <Point2D color={PrimeColor.orange} position={new Vector2(xR, func(xR))} />
     <Latex2D
       position={new Vector2(xR - 0.1, funcPoints(xR) + 0.6)}
-      latex={`${functionLetter}({${xAxisLetter}}_R)`}
+      latex={`${functionLetter}(b)`}
       color={PrimeColor.orange}
     />
   {/if}
