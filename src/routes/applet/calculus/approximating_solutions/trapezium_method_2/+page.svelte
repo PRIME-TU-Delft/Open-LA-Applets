@@ -152,11 +152,7 @@
     PrimeColor.darkGreen + PrimeColor.opacity(0.75),
     'circle'
   );
-  const legendApproxT = new LegendItem(
-    toLatexText('Trapezium method'),
-    PrimeColor.pink,
-    'circle'
-  );
+  const legendApproxT = new LegendItem(toLatexText('Trapezium method'), PrimeColor.pink, 'circle');
 </script>
 
 <Canvas2D
