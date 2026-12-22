@@ -3,9 +3,7 @@
   import Canvas2D from '$lib/d3/Canvas2D.svelte';
   import Point2D from '$lib/d3/Point2D.svelte';
   import { toLatexText } from '$lib/utils/FormatString';
-  import { Formula, Formulas } from '$lib/utils/Formulas';
   import { LegendItem, Shape } from '$lib/utils/Legend';
-  import { round } from '$lib/utils/MathLib';
   import { PrimeColor } from '$lib/utils/PrimeColors';
   import { _ } from 'svelte-i18n';
   import { Vector2 } from 'three';
@@ -20,7 +18,7 @@
   );
 
   let func = (t: number) => {
-    return Math.sqrt(1 + Math.pow(1-0.5*Math.pow(t,2), 2));
+    return Math.sqrt(1 + Math.pow(1 - 0.5 * Math.pow(t, 2), 2));
   };
   let I = 1.0742902529024791; // TODO: actually calculate it?
 
@@ -111,7 +109,7 @@
 
   let errorsPredefined: PointErrors[] = [];
 
-  let Npoints = [1, 2, 4, 8, 16, 32,64,128,256,512,1024];
+  let Npoints = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024];
   Npoints.forEach((n) => {
     let h = (R - L) / n;
     let a = areaFull(L, h, n);
@@ -148,42 +146,42 @@
 
     {@const opacity = !animationOn ? 1 : 0.5}
 
-      <Point2D position={new Vector2(x, left)} color={PrimeColor.orange} {opacity} shape="circle" />
-      <Point2D
-        position={new Vector2(x, right)}
-        color={PrimeColor.blue}
-        {opacity}
-        radius={0.085}
-        shape="square"
-      />
-      <Point2D
-        position={new Vector2(x, trapezium)}
-        color={PrimeColor.darkGreen}
-        {opacity}
-        shape="triangle"
-      />
+    <Point2D position={new Vector2(x, left)} color={PrimeColor.orange} {opacity} shape="circle" />
+    <Point2D
+      position={new Vector2(x, right)}
+      color={PrimeColor.blue}
+      {opacity}
+      radius={0.085}
+      shape="square"
+    />
+    <Point2D
+      position={new Vector2(x, trapezium)}
+      color={PrimeColor.darkGreen}
+      {opacity}
+      shape="triangle"
+    />
   {/each}
 
   {@const hX = Math.log10(h)}
   {@const opacity = animationOn ? 1 : 0.5}
 
-    <Point2D
-      position={new Vector2(hX, Math.log10(errorsDraggable['left']))}
-      color={PrimeColor.orange}
-      {opacity}
-      shape="circle"
-    />
-    <Point2D
-      position={new Vector2(hX, Math.log10(errorsDraggable['right']))}
-      color={PrimeColor.blue}
-      {opacity}
-      shape="square"
-      radius={0.085}
-    />
-    <Point2D
-      position={new Vector2(hX, Math.log10(errorsDraggable['trapezium']))}
-      color={PrimeColor.darkGreen}
-      {opacity}
-      shape="triangle"
-    />
+  <Point2D
+    position={new Vector2(hX, Math.log10(errorsDraggable['left']))}
+    color={PrimeColor.orange}
+    {opacity}
+    shape="circle"
+  />
+  <Point2D
+    position={new Vector2(hX, Math.log10(errorsDraggable['right']))}
+    color={PrimeColor.blue}
+    {opacity}
+    shape="square"
+    radius={0.085}
+  />
+  <Point2D
+    position={new Vector2(hX, Math.log10(errorsDraggable['trapezium']))}
+    color={PrimeColor.darkGreen}
+    {opacity}
+    shape="triangle"
+  />
 </Canvas2D>
