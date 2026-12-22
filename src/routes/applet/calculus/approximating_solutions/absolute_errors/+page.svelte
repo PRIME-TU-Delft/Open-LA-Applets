@@ -172,7 +172,7 @@
     'dashed'
   );
   const legendApproxT = new LegendItem(
-    toLatexText('Trapezoidal method'),
+    toLatexText('Trapezium method'),
     PrimeColor.pink,
     'triangle',
     'dashed'

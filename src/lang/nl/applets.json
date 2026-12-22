@@ -13,14 +13,14 @@
       "simple_methods": {
         "left": "Linker Rechthoekregel",
         "right": "Rechter Rechthoekregel",
-        "trapezoidal": "Trapeziumregel"
+        "trapezium": "Trapeziumregel"
       },
       "method_errors": {
         "title": "Fouten in regels voor samengestelde integratie",
         "absolute_error": "Absolute fout",
         "left": "Linker Rechthoek",
         "right": "Rechter Rechthoek",
-        "trapezoidal": "Trapezium"
+        "trapezium": "Trapezium"
       }
     },
     "riemann_sum": {

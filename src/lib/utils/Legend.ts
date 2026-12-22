@@ -21,7 +21,7 @@ export enum Shape {
  * const legendItems = [
  *  new LegendItem('Left rectangle', PrimeColor.orange),
  *  new LegendItem('Right rectangle', PrimeColor.blue),
- *  new LegendItem('Trapezoidal', PrimeColor.darkGreen)
+ *  new LegendItem('Trapezium', PrimeColor.darkGreen)
  * ];
  */
 export class LegendItem extends Formula {

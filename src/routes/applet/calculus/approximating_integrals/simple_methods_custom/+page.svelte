@@ -5,7 +5,6 @@
   import Canvas2D from '$lib/d3/Canvas2D.svelte';
   import ExplicitFunction2D from '$lib/d3/ExplicitFunction2D.svelte';
   import Latex2D from '$lib/d3/Latex2D.svelte';
-  import Line2D from '$lib/d3/Line2D.svelte';
   import Parallelogram2D from '$lib/d3/Parallelogram2D.svelte';
   import Point2D from '$lib/d3/Point2D.svelte';
   import Polygon2D from '$lib/d3/Polygon2D.svelte';
@@ -42,8 +41,8 @@
 
   if (ruleParam === 'right') {
     defaultRule = 'applets.calculus.integration.simple_methods.right';
-  } else if (ruleParam === 'trapezoidal') {
-    defaultRule = 'applets.calculus.integration.simple_methods.trapezoidal';
+  } else if (ruleParam === 'trapezium') {
+    defaultRule = 'applets.calculus.integration.simple_methods.trapezium';
   }
 
   let defaultFunction = searchParams.get('function') || '\\sqrt{1 + {\\cos{(x)}}^2 }';
@@ -68,7 +67,7 @@
   ).addDropdown(defaultRule, [
     'applets.calculus.integration.simple_methods.left',
     'applets.calculus.integration.simple_methods.right',
-    'applets.calculus.integration.simple_methods.trapezoidal'
+    'applets.calculus.integration.simple_methods.trapezium'
   ]);
 
   const urlXL = searchParams.get('xL');
@@ -122,7 +121,7 @@
   const area = $derived.by(() => {
     if (currentRule == 'left') return func(xL) * (xR - xL);
     if (currentRule == 'right') return func(xR) * (xR - xL);
-    if (currentRule == 'trapezoidal') return ((func(xL) + func(xR)) * (xR - xL)) / 2;
+    if (currentRule == 'trapezium') return ((func(xL) + func(xR)) * (xR - xL)) / 2;
 
     return 0;
   });
@@ -149,7 +148,7 @@
     {
       paramKey: 'rule',
       defaultValue: 'left',
-      description: 'Default integration rule (left, right, trapezoidal)',
+      description: 'Default integration rule (left, right, trapezium)',
       currentValue: () => currentRule
     },
     {
@@ -219,7 +218,7 @@
       strokeWidth={1}
       fillStyle="dashed"
     />
-  {:else if currentRule == 'trapezoidal'}
+  {:else if currentRule == 'trapezium'}
     <Polygon2D
       points={[
         new Vector2(xL, 0),
@@ -250,7 +249,7 @@
     />
   {/if}
 
-  {#if currentRule == 'trapezoidal'}
+  {#if currentRule == 'trapezium'}
     <Point2D color={PrimeColor.orange} position={new Vector2(xR, func(xR))} />
     <Latex2D
       position={new Vector2(xR - 0.1, funcPoints(xR) + 0.6)}

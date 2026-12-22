@@ -13,14 +13,14 @@
       "simple_methods": {
         "left": "Left Rectangle rule",
         "right": "Right Rectangle rule",
-        "trapezoidal": "Trapezoidal rule"
+        "trapezium": "Trapezium rule"
       },
       "method_errors": {
         "title": "Errors of composite integration rules",
         "absolute_error": "Absolute error",
         "left": "Left",
         "right": "Right",
-        "trapezoidal": "Trapezoidal"
+        "trapezium": "Trapezium"
       }
     },
     "riemann_sum": {
