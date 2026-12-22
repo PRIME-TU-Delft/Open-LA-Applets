@@ -13,16 +13,14 @@
       "simple_methods": {
         "left": "Linker Rechthoekregel",
         "right": "Rechter Rechthoekregel",
-        "midpoint": "Middenpuntregel",
-        "trapezoid": "Trapeziumregel",
-        "simpson": "Simpson's regel"
+        "trapezoidal": "Trapeziumregel"
       },
       "method_errors": {
-        "title": "Fouten in regels voor composite integratie",
+        "title": "Fouten in regels voor samengestelde integratie",
         "absolute_error": "Absolute fout",
         "left": "Linker Rechthoek",
         "right": "Rechter Rechthoek",
-        "trapezoid": "Trapezium"
+        "trapezoidal": "Trapezium"
       }
     },
     "riemann_sum": {

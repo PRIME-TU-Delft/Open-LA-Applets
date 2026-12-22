@@ -42,8 +42,8 @@
   };
 
   const draggables = [
-    new Draggable(new Vector2(4.5, 0), PrimeColor.orange, 'x_R', xrSnapFunc, undefined, 'bottom'),
-    new Draggable(new Vector2(1.5, 0), PrimeColor.orange, 'x_L', xlSnapFunc, undefined, 'bottom')
+    new Draggable(new Vector2(4.5, 0), PrimeColor.orange, 'b', xrSnapFunc, undefined, 'bottom'),
+    new Draggable(new Vector2(1.5, 0), PrimeColor.orange, 'a', xlSnapFunc, undefined, 'bottom')
   ];
 
   const searchParams = page?.url?.searchParams;
@@ -53,20 +53,14 @@
 
   if (ruleParam === 'right') {
     defaultRule = 'applets.calculus.integration.simple_methods.right';
-  } else if (ruleParam === 'trapezoid') {
-    defaultRule = 'applets.calculus.integration.simple_methods.trapezoid';
-  } else if (ruleParam === 'midpoint') {
-    defaultRule = 'applets.calculus.integration.simple_methods.midpoint';
-  } else if (ruleParam === 'simpson') {
-    defaultRule = 'applets.calculus.integration.simple_methods.simpson';
+  } else if (ruleParam === 'trapezoidal') {
+    defaultRule = 'applets.calculus.integration.simple_methods.trapezoidal';
   }
 
   const controls = Controls.addDropdown(defaultRule, [
     'applets.calculus.integration.simple_methods.left',
     'applets.calculus.integration.simple_methods.right',
-    'applets.calculus.integration.simple_methods.trapezoid',
-    'applets.calculus.integration.simple_methods.midpoint',
-    'applets.calculus.integration.simple_methods.simpson'
+    'applets.calculus.integration.simple_methods.trapezoidal'
   ]);
 
   const currentRule = $derived(
@@ -76,27 +70,10 @@
   const xR = $derived(draggables[0].position.x);
   const xL = $derived(draggables[1].position.x);
 
-  const xM = $derived((xL + xR) / 2);
-
-  const simpsonQuadraticFunc = $derived((x: number) => {
-    const yL = func(xL);
-    const yM = func(xM);
-    const yR = func(xR);
-
-    const L0 = ((x - xM) * (x - xR)) / ((xL - xM) * (xL - xR));
-    const L1 = ((x - xL) * (x - xR)) / ((xM - xL) * (xM - xR));
-    const L2 = ((x - xL) * (x - xM)) / ((xR - xL) * (xR - xM));
-
-    return yL * L0 + yM * L1 + yR * L2;
-  });
-
   const area = $derived.by(() => {
     if (currentRule == 'left') return func(xL) * (xR - xL);
     if (currentRule == 'right') return func(xR) * (xR - xL);
-    if (currentRule == 'trapezoid') return ((func(xL) + func(xR)) * (xR - xL)) / 2;
-    if (currentRule == 'midpoint') return func(xM) * (xR - xL);
-
-    if (currentRule == 'simpson') return ((xR - xL) / 6) * (func(xL) + 4 * func(xM) + func(xR));
+    if (currentRule == 'trapezoidal') return ((func(xL) + func(xR)) * (xR - xL)) / 2;
 
     return 0;
   });
@@ -119,7 +96,7 @@
     {
       paramKey: 'rule',
       defaultValue: 'left',
-      description: 'Default integration rule (left, right, trapezoid, midpoint, simpson)',
+      description: 'Default integration rule (left, right, trapezoidal)',
       currentValue: () => currentRule
     }
   ];
@@ -131,7 +108,7 @@
   {controls}
   {initialViewBox}
   labels={{ xLabel: 'x', yLabel: 'f(x)' }}
-  showFormulasDefault
+  showFormulasDefault={false}
 >
   <ExplicitFunction2D
     {func}
@@ -159,15 +136,7 @@
       strokeWidth={1}
       fillStyle="dashed"
     />
-  {:else if currentRule == 'midpoint'}
-    <Parallelogram2D
-      points={[new Vector2(xL, 0), new Vector2(xR, 0), new Vector2(xL, func(xM))]}
-      color={PrimeColor.orange + PrimeColor.opacity(0.6)}
-      strokeColor={PrimeColor.orange}
-      strokeWidth={1}
-      fillStyle="dashed"
-    />
-  {:else if currentRule == 'trapezoid'}
+  {:else if currentRule == 'trapezoidal'}
     <Polygon2D
       points={[
         new Vector2(xL, 0),
@@ -182,73 +151,28 @@
     />
   {/if}
 
-  {#if currentRule != 'right' && currentRule != 'midpoint'}
+  {#if currentRule != 'right'}
     <Point2D color={PrimeColor.orange} position={new Vector2(xL, func(xL))} />
     <Latex2D
       position={new Vector2(xL - 0.1, func(xL) + 0.6)}
-      latex="f(x_L)"
+      latex="f(a)"
       color={PrimeColor.orange}
     />
   {:else if currentRule == 'right'}
     <Point2D color={PrimeColor.orange} position={new Vector2(xR, func(xR))} />
     <Latex2D
       position={new Vector2(xR - 0.1, func(xR) + 0.6)}
-      latex="f(x_R)"
+      latex="f(b)"
       color={PrimeColor.orange}
     />
   {/if}
 
-  {#if currentRule == 'trapezoid' || currentRule == 'simpson'}
+  {#if currentRule == 'trapezoidal'}
     <Point2D color={PrimeColor.orange} position={new Vector2(xR, func(xR))} />
     <Latex2D
       position={new Vector2(xR - 0.1, func(xR) + 0.6)}
-      latex="f(x_R)"
+      latex="f(b)"
       color={PrimeColor.orange}
-    />
-  {/if}
-
-  {#if currentRule == 'simpson' || currentRule == 'midpoint'}
-    <Point2D color={PrimeColor.orange} position={new Vector2(xM, 0)} />
-    <Latex2D position={new Vector2(xM - 0.1, -0.05)} latex="x_M" color={PrimeColor.orange} />
-
-    <Point2D color={PrimeColor.orange} position={new Vector2(xM, func(xM))} />
-    <Latex2D
-      position={new Vector2(xM - 0.1, func(xM) + 0.6)}
-      latex="f(x_M)"
-      color={PrimeColor.orange}
-    />
-  {/if}
-
-  {#if currentRule == 'simpson'}
-    <Line2D
-      start={new Vector2(xL, 0)}
-      end={new Vector2(xR, 0)}
-      color={PrimeColor.orange}
-      width={0.05}
-    />
-    <Line2D
-      start={new Vector2(xL, 0)}
-      end={new Vector2(xL, func(xL))}
-      color={PrimeColor.orange}
-      width={0.05}
-    />
-    <Line2D
-      start={new Vector2(xR, 0)}
-      end={new Vector2(xR, func(xR))}
-      color={PrimeColor.orange}
-      width={0.05}
-    />
-
-    <ExplicitFunction2D
-      func={simpsonQuadraticFunc}
-      color={PrimeColor.orange}
-      xMin={xL}
-      xMax={xR}
-      integral={{
-        xLeft: xL,
-        xRight: xR,
-        fillStyle: 'dashed'
-      }}
     />
   {/if}
 </Canvas2D>

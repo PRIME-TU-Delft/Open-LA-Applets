@@ -13,16 +13,14 @@
       "simple_methods": {
         "left": "Left Rectangle rule",
         "right": "Right Rectangle rule",
-        "midpoint": "Midpoint rule",
-        "trapezoid": "Trapezoid rule",
-        "simpson": "Simpson's rule"
+        "trapezoidal": "Trapezoidal rule"
       },
       "method_errors": {
         "title": "Errors of composite integration rules",
         "absolute_error": "Absolute error",
         "left": "Left",
         "right": "Right",
-        "trapezoid": "Trapezoid"
+        "trapezoidal": "Trapezoidal"
       }
     },
     "riemann_sum": {

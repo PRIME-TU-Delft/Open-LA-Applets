@@ -31,7 +31,7 @@
     return {
       left: func(xL) * (xR - xL),
       right: func(xR) * (xR - xL),
-      trapezoid: ((func(xL) + func(xR)) * (xR - xL)) / 2
+      trapezoidal: ((func(xL) + func(xR)) * (xR - xL)) / 2
     };
   };
 
@@ -39,7 +39,7 @@
     let currentArea = {
       left: 0,
       right: 0,
-      trapezoid: 0
+      trapezoidal: 0
     };
 
     for (let i = 0; i < N; i++) {
@@ -48,7 +48,7 @@
 
       currentArea['left'] += a['left'];
       currentArea['right'] += a['right'];
-      currentArea['trapezoid'] += a['trapezoid'];
+      currentArea['trapezoidal'] += a['trapezoidal'];
     }
 
     return currentArea;
@@ -79,7 +79,7 @@
     )
     .addToggle(
       true,
-      toLatexText($_('applets.calculus.integration.method_errors.trapezoid')),
+      toLatexText($_('applets.calculus.integration.method_errors.trapezoidal')),
       PrimeColor.darkGreen
     );
 
@@ -102,7 +102,7 @@
       Shape.Square
     ),
     new LegendItem(
-      toLatexText($_('applets.calculus.integration.simple_methods.trapezoid')),
+      toLatexText($_('applets.calculus.integration.simple_methods.trapezoidal')),
 
       PrimeColor.darkGreen,
       Shape.Triangle
@@ -114,13 +114,13 @@
 
   let areaDict = $derived(areaFull(L, h, N));
 
-  type MethodsDict = { left: number; right: number; trapezoid: number };
+  type MethodsDict = { left: number; right: number; trapezoidal: number };
 
   let errors = (areaDict: MethodsDict) => {
     return {
       left: Math.abs(I - areaDict['left']),
       right: Math.abs(I - areaDict['right']),
-      trapezoid: Math.abs(I - areaDict['trapezoid'])
+      trapezoidal: Math.abs(I - areaDict['trapezoidal'])
     };
   };
 
@@ -167,7 +167,7 @@
     {@const x = Math.log10(pE.pointX)}
     {@const left = Math.log10(pE.errors['left'])}
     {@const right = Math.log10(pE.errors['right'])}
-    {@const trapezoid = Math.log10(pE.errors['trapezoid'])}
+    {@const trapezoidal = Math.log10(pE.errors['trapezoidal'])}
 
     {@const opacity = !animationOn ? 1 : 0.5}
 
@@ -185,7 +185,7 @@
     {/if}
     {#if controls[3]}
       <Point2D
-        position={new Vector2(x, trapezoid)}
+        position={new Vector2(x, trapezoidal)}
         color={PrimeColor.darkGreen}
         {opacity}
         shape="triangle"
@@ -215,7 +215,7 @@
   {/if}
   {#if controls[3]}
     <Point2D
-      position={new Vector2(hX, Math.log10(errorsDraggable['trapezoid']))}
+      position={new Vector2(hX, Math.log10(errorsDraggable['trapezoidal']))}
       color={PrimeColor.darkGreen}
       {opacity}
       shape="triangle"
