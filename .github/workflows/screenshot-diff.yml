@@ -47,7 +47,7 @@ jobs:
         run: pnpm screenshots
 
       - name: Upload PR screenshots
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pr-screenshots
           path: build/client/applet
@@ -72,7 +72,7 @@ jobs:
 
       - name: Restore main baseline cache
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: main-screenshots
           key: screenshots-main-${{ steps.base.outputs.sha }}
@@ -111,7 +111,7 @@ jobs:
         run: mv build/client/applet main-screenshots
 
       - name: Upload main screenshots
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: main-screenshots
           path: main-screenshots
@@ -140,13 +140,13 @@ jobs:
         run: pnpm install
 
       - name: Download PR screenshots
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: pr-screenshots
           path: pr-screenshots
 
       - name: Download main screenshots
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: main-screenshots
           path: main-screenshots
@@ -160,7 +160,7 @@ jobs:
             --threshold "$DIFF_THRESHOLD"
 
       - name: Upload diff artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: screenshot-diff
           path: screenshot-diff

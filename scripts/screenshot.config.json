@@ -6,8 +6,8 @@
   "screenshots": {
     "outputDir": "applet",
     "viewport": {
-      "width": 1920,
-      "height": 1080
+      "width": 740,
+      "height": 500
     },
     "format": "png",
     "fullPage": false,
