@@ -13,8 +13,6 @@
   import { toLatexText } from '$lib/utils/FormatString';
   import type { AxisProps } from '$lib/d3/Axis.svelte';
   import Latex2D from '$lib/d3/Latex2D.svelte';
-  import ParameterizedFunction2D from '$lib/d3/ParameterizedFunction2D.svelte';
-  import Point2D from '$lib/d3/Point2D.svelte';
   import Canvas2D from '$lib/d3/Canvas2D.svelte';
 
   let initialViewBox: ViewBox | undefined;
