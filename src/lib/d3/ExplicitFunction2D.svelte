@@ -22,6 +22,7 @@
       fillStyle: 'full' | 'dashed';
       color?: string;
       opacity?: number;
+      pattern?: number;
     };
     maxSlope?: number;
     curvatureThreshold?: number;
@@ -259,6 +260,7 @@
 
   const integralColor = $derived(integral?.color ?? color);
   const integralOpacity = $derived(integral?.opacity ?? 0.5);
+  const integralPatternThickness = $derived(integral?.pattern ?? 1);
   const patternId = $derived(`dashed-pattern-${integralColor.replace(/[^a-zA-Z0-9]/g, '')}`);
   const integralFillValue = $derived(
     integral?.fillStyle === 'dashed'
@@ -272,11 +274,18 @@
     <pattern
       id={patternId}
       patternUnits="userSpaceOnUse"
-      width="0.08"
-      height="0.08"
+      width={0.08 * integralPatternThickness}
+      height={0.08 * integralPatternThickness}
       patternTransform="rotate(45)"
     >
-      <line x1="0" y1="0" x2="0" y2="0.08" stroke={integralColor} stroke-width="0.03" />
+      <line
+        x1={0.04 * integralPatternThickness}
+        y1="0"
+        x2={0.04 * integralPatternThickness}
+        y2={0.08 * integralPatternThickness}
+        stroke={integralColor}
+        stroke-width={0.03 * integralPatternThickness}
+      />
     </pattern>
   </defs>
 {/if}

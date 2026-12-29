@@ -20,6 +20,7 @@ type Integral = {
   color?: PrimeColor;
   shape?: Shape;
   opacity?: number;
+  pattern?: number;
 };
 
 type Shape = 'circle' | 'square' | 'triangle' | 'diamond';
