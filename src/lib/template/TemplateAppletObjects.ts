@@ -19,6 +19,7 @@ type Integral = {
   legendText?: string;
   color?: PrimeColor;
   shape?: Shape;
+  opacity?: number;
 };
 
 type Shape = 'circle' | 'square' | 'triangle' | 'diamond';

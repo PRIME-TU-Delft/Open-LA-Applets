@@ -16,7 +16,13 @@
     showArrows?: boolean;
     width?: number;
     isDashed?: boolean;
-    integral?: { xLeft: number; xRight: number; fillStyle: 'full' | 'dashed'; color?: string };
+    integral?: {
+      xLeft: number;
+      xRight: number;
+      fillStyle: 'full' | 'dashed';
+      color?: string;
+      opacity?: number;
+    };
     maxSlope?: number;
     curvatureThreshold?: number;
     maxDepth?: number;
@@ -252,11 +258,12 @@
   });
 
   const integralColor = $derived(integral?.color ?? color);
+  const integralOpacity = $derived(integral?.opacity ?? 0.5);
   const patternId = $derived(`dashed-pattern-${integralColor.replace(/[^a-zA-Z0-9]/g, '')}`);
   const integralFillValue = $derived(
     integral?.fillStyle === 'dashed'
       ? `url(#${patternId})`
-      : integralColor + PrimeColor.opacity(0.5)
+      : integralColor + PrimeColor.opacity(integralOpacity)
   );
 </script>
 
