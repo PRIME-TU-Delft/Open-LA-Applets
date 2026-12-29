@@ -86,7 +86,7 @@
   const y0 = Center.y;
   const SemiAxis1 = CoVertex2.clone().sub(Center);
   const SemiAxis2 = Vertex2.clone().sub(Center);
-  const off = 0.4;
+  const off = 0.5;
   function ParamX1(t: number): number {
     return x0 + SemiAxis1.x * Math.cos(t) + SemiAxis2.x * Math.sin(t);
   }
@@ -135,6 +135,7 @@
     offset={new Vector2(0, -off)}
     background={PrimeColor.white + PrimeColor.opacity(0.5)}
     color={PrimeColor.red}
+    fontSize={1.3}
   />
   <Latex2D
     latex="V_2"
@@ -144,24 +145,27 @@
     offset={new Vector2(0, off)}
     background={PrimeColor.white + PrimeColor.opacity(0.5)}
     color={PrimeColor.green}
+    fontSize={1.3}
   />
   <Latex2D
     latex="W_1"
     position={CoVertex1}
-    alignX="center"
+    alignX="right"
     alignY="center"
-    offset={new Vector2(-off, 0)}
+    offset={new Vector2(-off / 2, 0)}
     background={PrimeColor.white + PrimeColor.opacity(0.5)}
     color={PrimeColor.yellow}
+    fontSize={1.3}
   />
   <Latex2D
     latex="W_2"
     position={CoVertex2}
-    alignX="center"
+    alignX="left"
     alignY="center"
-    offset={new Vector2(off, 0)}
+    offset={new Vector2(off / 2, 0)}
     background={PrimeColor.white + PrimeColor.opacity(0.5)}
     color={PrimeColor.cyan}
+    fontSize={1.3}
   />
   <TemplateComponent objects={appletObjects} />
 </Canvas2D>
