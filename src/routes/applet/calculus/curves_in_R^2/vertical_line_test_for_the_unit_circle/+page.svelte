@@ -183,17 +183,19 @@
   <Point2D color={PrimeColor.green} position={new Vector2(0, yC)} shape="triangle" radius={0.15} />
   <Latex2D
     latex="a"
-    position={new Vector2(xC, 0)}
+    position={new Vector2(xC, yC > 0 ? 0 : 0.15)}
     alignY={yC < 0 ? 'bottom' : 'top'}
     alignX="center"
     color={PrimeColor.cyan}
+    fontSize={1.3}
   />
   <Latex2D
     latex="b"
-    position={new Vector2(xC > 0 ? -0.25 : 0.15, yC)}
+    position={new Vector2(xC > 0 ? -0.25 : 0.25, yC)}
     alignX={xC < 0 ? 'left' : 'right'}
     alignY="center"
     color={PrimeColor.green}
+    fontSize={1.3}
   />
   <Latex2D
     latex="(a,b)"
@@ -201,6 +203,8 @@
     alignX={xC > 0 ? 'left' : 'right'}
     alignY={yC > 0 ? 'bottom' : 'top'}
     color={PrimeColor.pink}
+    fontSize={1.3}
+    extend={0.1}
   />
   <Latex2D latex="1" position={new Vector2(3.15, -0.15)} alignX="left" alignY="top" />
   <Latex2D latex="-1" position={new Vector2(-3.15, -0.15)} alignX="right" alignY="top" />

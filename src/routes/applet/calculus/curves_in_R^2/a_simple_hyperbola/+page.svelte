@@ -13,10 +13,6 @@
   import { toLatexText } from '$lib/utils/FormatString';
   import type { AxisProps } from '$lib/d3/Axis.svelte';
   import Latex2D from '$lib/d3/Latex2D.svelte';
-  import ParameterizedFunction2D from '$lib/d3/ParameterizedFunction2D.svelte';
-  import type { SlideShowSteps } from '$lib/controls/SlideShow.svelte';
-  import { Controls } from '$lib/controls/Controls';
-  import Point2D from '$lib/d3/Point2D.svelte';
   import Canvas2D from '$lib/d3/Canvas2D.svelte';
   import InfiniteLine2D from '$lib/d3/InfiniteLine2D.svelte';
 
@@ -93,7 +89,7 @@
   const A = $derived(Vertex2.clone().sub(Center).length());
   const C = $derived(FocalPoint1.clone().sub(FocalPoint2).multiplyScalar(0.5).length());
   const B = $derived(Math.sqrt(C ** 2 - A ** 2));
-  const off = 0.4;
+  const off = 0.5;
 
   function HyperbolaX2(t: number): number {
     return x0 + A * MajorDirection.x * Math.cosh(t) + B * MinorDirection.x * Math.sinh(t);
@@ -124,42 +120,9 @@
     new Point(FocalPoint1, PrimeColor.darkGreen, { shape: 'square', radius: 0.15 }),
     new Point(FocalPoint2, PrimeColor.orange, { shape: 'triangle', radius: 0.15 })
   ];
-
-  const initT = -2;
-  const finalT = 2;
-  const state = {
-    t: initT
-  };
-
-  type S = typeof state;
-
-  const transitions: SlideShowSteps<S> = [
-    // Step 1: t increases with finalT - initT
-    {
-      transition: (t: number, state: S) => {
-        state.t = initT + t * (finalT - initT);
-        return {
-          state,
-          labelPrev: toLatexText('Animate parametrisations'),
-          labelNext: toLatexText('Reverse parametrisations')
-        };
-      },
-      duration: 2000,
-      timeSteps: 500
-    }
-  ];
-
-  const controls = Controls.addSlideShow(
-    state,
-    transitions,
-    toLatexText('Animate parametrisations')
-  );
-
-  const currentT = $derived(controls[0].t);
 </script>
 
 <Canvas2D
-  {controls}
   legendItems={getLegend(appletObjects)}
   {initialViewBox}
   labels={{ xLabel: xAxisLabel ?? undefined, yLabel: yAxisLabel ?? undefined }}
@@ -175,6 +138,7 @@
     offset={MajorDirection.clone().multiplyScalar(off)}
     alignX="left"
     alignY="bottom"
+    fontSize={1.3}
   />
   <InfiniteLine2D origin={Center} direction={MajorDirection} isDashed={true} width={0.08} />
   <Latex2D
@@ -184,6 +148,7 @@
     offset={MinorDirection.clone().multiplyScalar(off)}
     alignX="left"
     alignY="bottom"
+    fontSize={1.3}
   />
   <InfiniteLine2D origin={Center} direction={MinorDirection} isDashed={true} width={0.08} />
   <Latex2D
@@ -194,6 +159,7 @@
     offset={new Vector2(0, off)}
     background={PrimeColor.white + PrimeColor.opacity(0.5)}
     color={PrimeColor.green}
+    fontSize={1.3}
   />
   <Latex2D
     latex="V_2"
@@ -203,6 +169,7 @@
     offset={new Vector2(-off, 0)}
     background={PrimeColor.white + PrimeColor.opacity(0.5)}
     color={PrimeColor.red}
+    fontSize={1.3}
   />
   <Latex2D
     latex="F_1"
@@ -212,6 +179,7 @@
     offset={new Vector2(-off, off)}
     background={PrimeColor.white + PrimeColor.opacity(0.5)}
     color={PrimeColor.darkGreen}
+    fontSize={1.3}
   />
   <Latex2D
     latex="F_2"
@@ -221,37 +189,10 @@
     offset={new Vector2(-off, off)}
     background={PrimeColor.white + PrimeColor.opacity(0.5)}
     color={PrimeColor.orange}
+    fontSize={1.3}
   />
   <TemplateComponent objects={[appletObjects[0], appletObjects[1]]} />
-  <ParameterizedFunction2D
-    xFunc={HyperbolaX1}
-    yFunc={HyperbolaY1}
-    color={PrimeColor.pink}
-    isDashed={true}
-    tStart={initT}
-    tEnd={currentT}
-    width={0.09}
-  />
-  <ParameterizedFunction2D
-    xFunc={HyperbolaX2}
-    yFunc={HyperbolaY2}
-    color={PrimeColor.purple}
-    isDashed={true}
-    tStart={initT}
-    tEnd={currentT}
-    width={0.09}
-  />
   <TemplateComponent
     objects={[appletObjects[2], appletObjects[3], appletObjects[4], appletObjects[5]]}
-  />
-  <Point2D
-    position={new Vector2(HyperbolaX1(currentT), HyperbolaY1(currentT))}
-    radius={0.15}
-    color={PrimeColor.pink}
-  />
-  <Point2D
-    position={new Vector2(HyperbolaX2(currentT), HyperbolaY2(currentT))}
-    radius={0.15}
-    color={PrimeColor.purple}
   />
 </Canvas2D>
