@@ -77,7 +77,9 @@
               fillStyle: object.integral?.isDashed ? 'dashed' : 'full',
               color: object.integral?.color
                 ? object.integral.color.toString()
-                : object.color?.toString()
+                : object.color?.toString(),
+              opacity: object.integral?.opacity,
+              pattern: object.integral?.pattern
             }
           : undefined}
         isDashed={object.isDashed}

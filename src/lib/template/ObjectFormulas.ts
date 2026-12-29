@@ -33,7 +33,7 @@ export function getLegend(objects: AppletObject[]): LegendItem[] {
             obj.integral.isDashed ? FillType.Dashed : FillType.Full,
             obj.color,
             1.5,
-            0.5
+            obj.integral.opacity ?? 0.5
           )
         );
       }

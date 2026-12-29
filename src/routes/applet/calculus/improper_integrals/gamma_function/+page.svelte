@@ -13,8 +13,6 @@
   import { ViewBox } from '$lib/d3/ViewBox';
   import { getLegend } from '$lib/template/ObjectFormulas';
   import type { AxisProps } from '$lib/d3/Axis.svelte';
-  import { Controls } from '$lib/controls/Controls';
-  import { toLatexText } from '$lib/utils/FormatString';
 
   let initialViewBox: ViewBox | undefined;
   let xAxisLabel: string | undefined;
@@ -91,20 +89,15 @@
   // ###########
 
   // (remove if unnecessary)
-  xAxisLabel = 'x';
+  xAxisLabel = 'n';
   yAxisLabel = 'y';
 
   // ##############
   // APPLET OBJECTS
   // ##############
 
-  const controls = Controls.addToggle(false, toLatexText('Original'), PrimeColor.black, {
-    isSwitch: true,
-    switchRightSide: toLatexText('Shifted left')
-  });
-
-  const shift = $derived(controls[0] ? 1 : 0);
-  const LatexFunc = $derived(controls[0] ? '\\Gamma(x+1)' : '\\Gamma(x)');
+  const shift = 1;
+  const LatexFunc = '\\Gamma(n+1)';
   const CompFunc = $derived((x: number) => {
     if (axis.logarithmicY) {
       return Math.log10(gamma(x + shift));
@@ -146,7 +139,6 @@
 </script>
 
 <Canvas2D
-  {controls}
   {initialViewBox}
   legendItems={getLegend(appletObjects)}
   labels={{ xLabel: xAxisLabel ?? undefined, yLabel: yAxisLabel ?? undefined }}

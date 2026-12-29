@@ -92,8 +92,9 @@
         xLeft: 1,
         xRight: 30 / scaleX,
         legendText: '\\int_{1}^{\\infty}' + LatexFunc + '\\,dx',
-        color: PrimeColor.darkGreen,
-        shape: 'square'
+        color: PrimeColor.cyan,
+        shape: 'square',
+        opacity: 0.8
       }
     }).addIncludedPoints(new Vector2(1, CompFunc(1)), undefined, 0.12),
     new FunctionFragment(CompFunc2, PrimeColor.orange, {
@@ -106,7 +107,8 @@
         legendText: '\\int_{0}^{\\infty}' + LatexFunc2 + '\\,dx',
         color: PrimeColor.yellow,
         shape: 'square',
-        isDashed: false
+        isDashed: true,
+        pattern: 3
       }
     }).addIncludedPoints(new Vector2(1, CompFunc2(1)), undefined, 0.12)
   ];
