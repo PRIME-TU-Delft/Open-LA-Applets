@@ -20,6 +20,7 @@
       fillStyle: 'full' | 'dashed';
       color?: string;
       opacity?: number;
+      pattern?: number;
     };
   };
 
@@ -108,6 +109,7 @@
 
   const fillColor = $derived(integral?.color ?? color1);
   const fillOpacity = $derived(integral?.opacity ?? 0.5);
+  const integralPatternThickness = $derived(integral?.pattern ?? 1);
   const patternId = $derived(`fill-between-pattern-${fillColor.replace(/[^a-zA-Z0-9]/g, '')}`);
   const fillValue = $derived(
     integral?.fillStyle === 'dashed'
@@ -121,11 +123,18 @@
     <pattern
       id={patternId}
       patternUnits="userSpaceOnUse"
-      width="0.08"
-      height="0.08"
+      width={0.08 * integralPatternThickness}
+      height={0.08 * integralPatternThickness}
       patternTransform="rotate(45)"
     >
-      <line x1="0" y1="0" x2="0" y2="0.08" stroke={fillColor} stroke-width="0.03" />
+      <line
+        x1={0.04 * integralPatternThickness}
+        y1="0"
+        x2={0.04 * integralPatternThickness}
+        y2={0.08 * integralPatternThickness}
+        stroke={fillColor}
+        stroke-width={0.03 * integralPatternThickness}
+      />
     </pattern>
   </defs>
 {/if}
