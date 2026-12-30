@@ -141,7 +141,11 @@
 <Canvas2D
   {initialViewBox}
   legendItems={getLegend(appletObjects)}
-  labels={{ xLabel: xAxisLabel ?? undefined, yLabel: yAxisLabel ?? undefined }}
+  labels={{
+    xLabel: xAxisLabel ?? undefined,
+    yLabel: yAxisLabel ?? undefined,
+    yLabelOffset: new Vector2(-0.75, 0)
+  }}
   {axis}
   {scaleX}
   {scaleY}
