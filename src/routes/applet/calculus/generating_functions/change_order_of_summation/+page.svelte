@@ -151,7 +151,12 @@
   {controls}
   {initialViewBox}
   legendItems={getLegend(appletObjects)}
-  labels={{ xLabel: xAxisLabel ?? undefined, yLabel: yAxisLabel ?? undefined }}
+  labels={{
+    xLabel: xAxisLabel ?? undefined,
+    yLabel: yAxisLabel ?? undefined,
+    xLabelOffset: new Vector2(0, -2.75),
+    yLabelOffset: new Vector2(-2.25, 0)
+  }}
   {axis}
   {scaleX}
   {scaleY}
